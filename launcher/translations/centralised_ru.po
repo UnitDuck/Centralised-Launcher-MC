@@ -1,0 +1,1448 @@
+msgid ""
+msgstr ""
+"Language: ru\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgctxt "QObject"
+msgid "Pack Publishing Credentials"
+msgstr "Данные для публикации сборки"
+
+msgctxt "QObject"
+msgid "Leave blank to keep the saved token"
+msgstr "Оставьте поле пустым, чтобы сохранить текущий токен"
+
+msgctxt "QObject"
+msgid "32-byte base64url key"
+msgstr "32-байтовый ключ в формате base64url"
+
+msgctxt "QObject"
+msgid "GitHub repository"
+msgstr "Репозиторий GitHub"
+
+msgctxt "QObject"
+msgid "Fine-grained token"
+msgstr "Токен с ограниченными правами"
+
+msgctxt "QObject"
+msgid "Pack ID for key recovery"
+msgstr "ID сборки для восстановления ключей"
+
+msgctxt "QObject"
+msgid "Key generation"
+msgstr "Поколение ключа"
+
+msgctxt "QObject"
+msgid "Signing seed"
+msgstr "Исходные данные ключа подписи"
+
+msgctxt "QObject"
+msgid "Pack read key"
+msgstr "Ключ чтения сборки"
+
+msgctxt "QObject"
+msgid "Enter a repository and fine-grained GitHub token, or enter the recovery details."
+msgstr "Укажите репозиторий и токен GitHub с ограниченными правами или введите данные для восстановления."
+
+msgctxt "QObject"
+msgid "Enter a valid pack ID, generation, signing seed, and read key."
+msgstr "Укажите корректный ID сборки, поколение ключа, исходные данные ключа подписи и ключ чтения."
+
+msgctxt "QObject"
+msgid "Could not store the recovery keys. Existing keys for this generation are protected."
+msgstr "Не удалось сохранить ключи для восстановления. Существующие ключи этого поколения защищены."
+
+msgctxt "QObject"
+msgid "Recovery keys saved. The GitHub token could not be saved."
+msgstr "Ключи для восстановления сохранены. Не удалось сохранить токен GitHub."
+
+msgctxt "QObject"
+msgid "The GitHub token could not be saved."
+msgstr "Не удалось сохранить токен GitHub."
+
+msgctxt "PackExportPreviewPage"
+msgid "Unsupported path, link, or missing file"
+msgstr "Неподдерживаемый путь, ссылка или отсутствующий файл"
+
+msgctxt "PackExportPreviewPage"
+msgid "Pack size limit exceeded"
+msgstr "Превышен допустимый размер сборки"
+
+msgctxt "PackExportPreviewPage"
+msgid "File could not be read or changed while reading"
+msgstr "Не удалось прочитать файл, или он изменился при чтении"
+
+msgctxt "PackExportPreviewPage"
+msgid "No verified automatic download. Supply a supported version or confirm redistribution permission before bundling."
+msgstr "Нет проверенного источника для автоматического скачивания. Выберите поддерживаемую версию или подтвердите право на распространение файла."
+
+msgctxt "PackExportPreviewPage"
+msgid "Address or address:port"
+msgstr "Адрес или адрес:порт"
+
+msgctxt "PackExportPreviewPage"
+msgid "Username only"
+msgstr "Только имя игрока"
+
+msgctxt "PackExportPreviewPage"
+msgid "Microsoft"
+msgstr "Microsoft"
+
+msgctxt "PackExportPreviewPage"
+msgid "Ely.by"
+msgstr "Ely.by"
+
+msgctxt "PackExportPreviewPage"
+msgid "Saved server"
+msgstr "Сохранённый сервер"
+
+msgctxt "PackExportPreviewPage"
+msgid "Server name"
+msgstr "Название сервера"
+
+msgctxt "PackExportPreviewPage"
+msgid "Server address"
+msgstr "Адрес сервера"
+
+msgctxt "PackExportPreviewPage"
+msgid "Server login mode"
+msgstr "Способ входа на сервер"
+
+msgctxt "PackExportPreviewPage"
+msgid "Recommended RAM (MiB)"
+msgstr "Рекомендуемая память (МиБ)"
+
+msgctxt "PackExportPreviewPage"
+msgid "&Config files to include"
+msgstr "&Файлы настроек для включения"
+
+msgctxt "PackExportPreviewPage"
+msgid "Compare with Manifest…"
+msgstr "Сравнить с манифестом…"
+
+msgctxt "PackExportPreviewPage"
+msgid "Refresh Preview"
+msgstr "Обновить предпросмотр"
+
+msgctxt "PackExportPreviewPage"
+msgid "Save Local Snapshot…"
+msgstr "Сохранить локальный снимок…"
+
+msgctxt "PackExportPreviewPage"
+msgid "Publishing Credentials…"
+msgstr "Данные для публикации…"
+
+msgctxt "PackExportPreviewPage"
+msgid "Create Updated Copy…"
+msgstr "Создать обновлённую копию…"
+
+msgctxt "PackExportPreviewPage"
+msgid "Minecraft is running"
+msgstr "Minecraft запущен"
+
+msgctxt "PackExportPreviewPage"
+msgid "Close Minecraft before copying this instance."
+msgstr "Закройте Minecraft перед копированием экземпляра."
+
+msgctxt "PackExportPreviewPage"
+msgid "Choose a newer local bundle"
+msgstr "Выберите более новую локальную сборку"
+
+msgctxt "PackExportPreviewPage"
+msgid "ShanyraqMC pack (*.clpack)"
+msgstr "Сборка ShanyraqMC (*.clpack)"
+
+msgctxt "PackExportPreviewPage"
+msgid "%1 (updated)"
+msgstr "%1 (обновлённая копия)"
+
+msgctxt "PackExportPreviewPage"
+msgid "Cancel"
+msgstr "Отмена"
+
+msgctxt "PackExportPreviewPage"
+msgid "Update failed"
+msgstr "Ошибка обновления"
+
+msgctxt "PackExportPreviewPage"
+msgid "Publish update…"
+msgstr "Опубликовать обновление…"
+
+msgctxt "PackExportPreviewPage"
+msgid "Pack history…"
+msgstr "История сборки…"
+
+msgctxt "PackExportPreviewPage"
+msgid "Pack file changes"
+msgstr "Изменения файлов сборки"
+
+msgctxt "PackExportPreviewPage"
+msgid "Path"
+msgstr "Путь"
+
+msgctxt "PackExportPreviewPage"
+msgid "Change"
+msgstr "Изменение"
+
+msgctxt "PackExportPreviewPage"
+msgid "Source and dependencies"
+msgstr "Источник и зависимости"
+
+msgctxt "PackExportPreviewPage"
+msgid "Click Refresh Preview to include your changes."
+msgstr "Нажмите «Обновить предпросмотр», чтобы учесть изменения."
+
+msgctxt "PackExportPreviewPage"
+msgid "Enter server manually"
+msgstr "Ввести сервер вручную"
+
+msgctxt "PackExportPreviewPage"
+msgid "Linked config directory cannot be included"
+msgstr "Нельзя включить папку настроек, которая является ссылкой"
+
+msgctxt "PackExportPreviewPage"
+msgid "Scanning installed mods…"
+msgstr "Проверка установленных модов…"
+
+msgctxt "PackExportPreviewPage"
+msgid "Choose a previous pack manifest"
+msgstr "Выберите предыдущий манифест сборки"
+
+msgctxt "PackExportPreviewPage"
+msgid "JSON files (*.json)"
+msgstr "Файлы JSON (*.json)"
+
+msgctxt "PackExportPreviewPage"
+msgid "Could not read a version 1 pack manifest. The previous comparison is still selected."
+msgstr "Не удалось прочитать манифест сборки версии 1. Выбор для сравнения не изменился."
+
+msgctxt "PackExportPreviewPage"
+msgid "The manifest has an invalid or duplicate file entry. The previous comparison is still selected."
+msgstr "В манифесте есть некорректная или повторяющаяся запись о файле. Выбор для сравнения не изменился."
+
+msgctxt "PackExportPreviewPage"
+msgid "Minecraft %1 · Fabric Loader %2"
+msgstr "Minecraft %1 · Загрузчик Fabric %2"
+
+msgctxt "PackExportPreviewPage"
+msgid "not installed"
+msgstr "не установлен"
+
+msgctxt "PackExportPreviewPage"
+msgid "%1 %2"
+msgstr "%1 %2"
+
+msgctxt "PackExportPreviewPage"
+msgid " · Requires %1"
+msgstr " · Требуется: %1"
+
+msgctxt "PackExportPreviewPage"
+msgid "Conflicting pack path"
+msgstr "Конфликт путей в сборке"
+
+msgctxt "PackExportPreviewPage"
+msgid "Choose Minecraft and Fabric Loader versions."
+msgstr "Выберите версии Minecraft и загрузчика Fabric."
+
+msgctxt "PackExportPreviewPage"
+msgid "Enter a server name and valid address."
+msgstr "Введите название сервера и корректный адрес."
+
+msgctxt "PackExportPreviewPage"
+msgid "Pack format v1 excludes these asset folders: %1."
+msgstr "Формат сборки версии 1 не поддерживает эти папки ресурсов: %1."
+
+msgctxt "PackExportPreviewPage"
+msgid "The pack can contain at most %1 files."
+msgstr "Максимальное число файлов в сборке: %1."
+
+msgctxt "PackExportPreviewPage"
+msgid "versions"
+msgstr "версии"
+
+msgctxt "PackExportPreviewPage"
+msgid "RAM"
+msgstr "память"
+
+msgctxt "PackExportPreviewPage"
+msgid "server"
+msgstr "сервер"
+
+msgctxt "PackExportPreviewPage"
+msgid "Settings changed: %1."
+msgstr "Изменённые настройки: %1."
+
+msgctxt "PackExportPreviewPage"
+msgid "Checking file hashes…"
+msgstr "Проверка контрольных сумм файлов…"
+
+msgctxt "PackExportPreviewPage"
+msgid "Needs review"
+msgstr "Требуется проверка"
+
+msgctxt "PackExportPreviewPage"
+msgid "Added"
+msgstr "Добавлен"
+
+msgctxt "PackExportPreviewPage"
+msgid "Unchanged"
+msgstr "Без изменений"
+
+msgctxt "PackExportPreviewPage"
+msgid "Changed"
+msgstr "Изменён"
+
+msgctxt "PackExportPreviewPage"
+msgid "Bundled config"
+msgstr "Файл настроек в сборке"
+
+msgctxt "PackExportPreviewPage"
+msgid "Pinned %1 download · %2"
+msgstr "Зафиксированная загрузка с %1 · %2"
+
+msgctxt "PackExportPreviewPage"
+msgid "No verified download. Reinstall this pack from Modrinth or CurseForge."
+msgstr "Нет проверенного источника загрузки. Переустановите этот пакет с Modrinth или CurseForge."
+
+msgctxt "LocalPackImportTask"
+msgid "CurseForge requires a valid API key. Check the CurseForge key in Launcher Settings → APIs."
+msgstr "CurseForge требует действительный ключ API. Проверьте ключ CurseForge в настройках лаунчера на странице «API»."
+
+msgctxt "PackExportPreviewPage"
+msgid "Removed"
+msgstr "Удалён"
+
+msgctxt "PackExportPreviewPage"
+msgid "%n file(s) need review before publishing."
+msgstr "Файлов, требующих проверки перед публикацией: %n."
+
+msgctxt "PackExportPreviewPage"
+msgid "Comparing with an empty pack."
+msgstr "Сравнение с пустой сборкой."
+
+msgctxt "PackExportPreviewPage"
+msgid "Comparing with revision %1."
+msgstr "Сравнение с ревизией %1."
+
+msgctxt "PackExportPreviewPage"
+msgid "Snapshot failed"
+msgstr "Ошибка создания снимка"
+
+msgctxt "PackExportPreviewPage"
+msgid "The previous manifest does not have a usable revision."
+msgstr "В предыдущем манифесте нет подходящей ревизии."
+
+msgctxt "PackExportPreviewPage"
+msgid "Local Snapshot"
+msgstr "Локальный снимок"
+
+msgctxt "PackExportPreviewPage"
+msgid "Changelog"
+msgstr "Список изменений"
+
+msgctxt "PackExportPreviewPage"
+msgid "Save Unencrypted Local Snapshot"
+msgstr "Сохранить незашифрованный локальный снимок"
+
+msgctxt "PackExportPreviewPage"
+msgid "Verified local snapshot saved."
+msgstr "Проверенный локальный снимок сохранён."
+
+msgctxt "PackExportPreviewPage"
+msgid "Publish update"
+msgstr "Опубликовать обновление"
+
+msgctxt "PackExportPreviewPage"
+msgid "Leave blank for a new pack"
+msgstr "Оставьте поле пустым для новой сборки"
+
+msgctxt "PackExportPreviewPage"
+msgid "Public GitHub repository"
+msgstr "Публичный репозиторий GitHub"
+
+msgctxt "PackExportPreviewPage"
+msgid "Existing pack ID"
+msgstr "ID существующей сборки"
+
+msgctxt "PackExportPreviewPage"
+msgid "Key generation"
+msgstr "Поколение ключа"
+
+msgctxt "PackExportPreviewPage"
+msgid "Replace the invite for future updates"
+msgstr "Заменить код приглашения для будущих обновлений"
+
+msgctxt "PackExportPreviewPage"
+msgid "Players will need the new code to receive this and later updates."
+msgstr "Для этого и последующих обновлений игрокам понадобится новый код."
+
+msgctxt "PackExportPreviewPage"
+msgid "The selected files and changelog will be encrypted. Anyone with the invite can install this update."
+msgstr "Выбранные файлы и список изменений будут зашифрованы. Установить обновление сможет любой, у кого есть код приглашения."
+
+msgctxt "PackExportPreviewPage"
+msgid "Publish"
+msgstr "Опубликовать"
+
+msgctxt "PackExportPreviewPage"
+msgid "Preview changed"
+msgstr "Предпросмотр изменился"
+
+msgctxt "PackExportPreviewPage"
+msgid "Refresh the preview before publishing."
+msgstr "Обновите предпросмотр перед публикацией."
+
+msgctxt "PackExportPreviewPage"
+msgid "Publishing encrypted update…"
+msgstr "Публикация зашифрованного обновления…"
+
+msgctxt "PackExportPreviewPage"
+msgid "Publish failed"
+msgstr "Ошибка публикации"
+
+msgctxt "PackExportPreviewPage"
+msgid "Update published"
+msgstr "Обновление опубликовано"
+
+msgctxt "PackExportPreviewPage"
+msgid "Revision %1 is current on GitHub."
+msgstr "Текущая ревизия на GitHub: %1."
+
+msgctxt "PackExportPreviewPage"
+msgid "Copy invite"
+msgstr "Скопировать приглашение"
+
+msgctxt "PackExportPreviewPage"
+msgid "Pack history"
+msgstr "История сборки"
+
+msgctxt "PackExportPreviewPage"
+msgid "Last published revision %1"
+msgstr "Последняя опубликованная ревизия: %1"
+
+msgctxt "PackExportPreviewPage"
+msgid "Publish an update to start tracking pack history."
+msgstr "Опубликуйте обновление, чтобы начать вести историю сборки."
+
+msgctxt "PackExportPreviewPage"
+msgid "Confirmed working revision %1"
+msgstr "Подтверждённая рабочая ревизия: %1"
+
+msgctxt "PackExportPreviewPage"
+msgid "No working backup has been marked."
+msgstr "Рабочая резервная копия ещё не отмечена."
+
+msgctxt "PackExportPreviewPage"
+msgid "Mark working"
+msgstr "Отметить как рабочую"
+
+msgctxt "PackExportPreviewPage"
+msgid "Open backup instance"
+msgstr "Открыть резервную копию как экземпляр"
+
+msgctxt "PackExportPreviewPage"
+msgid "Restore backup for everyone"
+msgstr "Восстановить резервную копию для всех"
+
+msgctxt "PackExportPreviewPage"
+msgid "Confirm that revision %1 has been tested with your server."
+msgstr "Подтвердите, что ревизия %1 проверена на вашем сервере."
+
+msgctxt "PackExportPreviewPage"
+msgid "Publish working revision %1 as a new update? Subscribers will receive it on Play. Back up the server world separately before changing server mods or Minecraft versions."
+msgstr "Опубликовать рабочую ревизию %1 как новое обновление? Подписчики получат его при нажатии «Запустить». Перед сменой серверных модов или версии Minecraft сделайте отдельную резервную копию мира сервера."
+
+msgctxt "PackExportPreviewPage"
+msgid "Saving the verified working backup…"
+msgstr "Сохранение проверенной рабочей копии…"
+
+msgctxt "PackExportPreviewPage"
+msgid "Working backup saved"
+msgstr "Рабочая резервная копия сохранена"
+
+msgctxt "PackExportPreviewPage"
+msgid "Revision %1 is marked working."
+msgstr "Ревизия %1 отмечена как рабочая."
+
+msgctxt "PackExportPreviewPage"
+msgid "Backup failed"
+msgstr "Ошибка резервного копирования"
+
+msgctxt "PackExportPreviewPage"
+msgid "Opening the working backup…"
+msgstr "Открытие рабочей резервной копии…"
+
+msgctxt "PackExportPreviewPage"
+msgid "%1 (working backup %2)"
+msgstr "%1 (рабочая копия %2)"
+
+msgctxt "PackExportPreviewPage"
+msgid "Backup instance failed"
+msgstr "Не удалось открыть резервную копию как экземпляр"
+
+msgctxt "PackExportPreviewPage"
+msgid "Publishing the working backup…"
+msgstr "Публикация рабочей резервной копии…"
+
+msgctxt "PackExportPreviewPage"
+msgid "Export Preview"
+msgstr "Предпросмотр экспорта"
+
+msgctxt "SubscribePage"
+msgid "&Invite code"
+msgstr "&Код приглашения"
+
+msgctxt "SubscribePage"
+msgid "Paste the invite from your server admin"
+msgstr "Вставьте код от администратора сервера"
+
+msgctxt "SubscribePage"
+msgid "Check invite"
+msgstr "Проверить код"
+
+msgctxt "SubscribePage"
+msgid "I trust this publisher to provide mods that will run on my computer."
+msgstr "Я доверяю этому издателю и разрешаю запускать его моды на моём компьютере."
+
+msgctxt "SubscribePage"
+msgid "Select existing instance"
+msgstr "Выбрать существующий экземпляр"
+
+msgctxt "SubscribePage"
+msgid "Could not reconnect the instance. Check the invite again and retry."
+msgstr "Не удалось переподключить экземпляр. Проверьте код приглашения и попробуйте снова."
+
+msgctxt "SubscribePage"
+msgid "Checking the signed release and downloading the encrypted pack…"
+msgstr "Проверка подписи релиза и скачивание зашифрованной сборки…"
+
+msgctxt "SubscribePage"
+msgid "The release conflicts with this instance's saved subscription or is older than its saved revision."
+msgstr "Релиз несовместим с сохранённой подпиской этого экземпляра или старше сохранённой ревизии."
+
+msgctxt "SubscribePage"
+msgid "Reconnect existing instance"
+msgstr "Переподключить существующий экземпляр"
+
+msgctxt "SubscribePage"
+msgid "A replacement invite was verified for %1. Reconnect to keep this instance subscribed."
+msgstr "Новый код для %1 проверен. Переподключите экземпляр, чтобы сохранить подписку."
+
+msgctxt "SubscribePage"
+msgid "Already subscribed as %1."
+msgstr "Подписка уже оформлена в экземпляре %1."
+
+msgctxt "SubscribePage"
+msgid "Username only"
+msgstr "Только имя игрока"
+
+msgctxt "SubscribePage"
+msgid "Microsoft"
+msgstr "Microsoft"
+
+msgctxt "SubscribePage"
+msgid "Ely.by"
+msgstr "Ely.by"
+
+msgctxt "SubscribePage"
+msgid "%1\nMinecraft %2 · Fabric %3 · Revision %4\nServer %5 (%6) · %7\nPublisher %8/%9\nSHA-256 key fingerprint\n%10"
+msgstr "%1\nMinecraft %2 · Fabric %3 · Ревизия %4\nСервер %5 (%6) · %7\nИздатель %8/%9\nОтпечаток ключа SHA-256\n%10"
+
+msgctxt "SubscribePage"
+msgid "Subscribe to instance"
+msgstr "Подписаться на экземпляр"
+
+msgctxt "LocalPackImportTask"
+msgid "Checking for a signed pack update"
+msgstr "Поиск подписанного обновления сборки"
+
+msgctxt "LocalPackImportTask"
+msgid "Validating local pack"
+msgstr "Проверка локальной сборки"
+
+msgctxt "LocalPackImportTask"
+msgid "The staged pack no longer matches the reviewed subscription."
+msgstr "Подготовленная сборка больше не соответствует проверенной подписке."
+
+msgctxt "LocalPackImportTask"
+msgid "The pack manifest does not match the signed release."
+msgstr "Манифест сборки не соответствует подписанному релизу."
+
+msgctxt "LocalPackImportTask"
+msgid "Installing the verified pack update"
+msgstr "Установка проверенного обновления сборки"
+
+msgctxt "LocalPackImportTask"
+msgid "Downloading pinned pack files"
+msgstr "Скачивание файлов сборки из зафиксированных источников"
+
+msgctxt "LocalPackImportTask"
+msgid "Could not stage a pack download."
+msgstr "Не удалось подготовить скачивание файла сборки."
+
+msgctxt "LocalPackImportTask"
+msgid "A pinned pack download failed or did not match its declared size and SHA-256."
+msgstr "Не удалось скачать файл сборки, или его размер либо контрольная сумма SHA-256 не совпали с заявленными."
+
+msgctxt "LocalPackImportTask"
+msgid "Could not move verified pack files into the new instance."
+msgstr "Не удалось перенести проверенные файлы сборки в новый экземпляр."
+
+msgctxt "LocalPackImportTask"
+msgid "Could not save the managed pack inventory or Multiplayer entry."
+msgstr "Не удалось сохранить список файлов сборки или запись о сервере."
+
+msgctxt "LocalPackImportTask"
+msgid "An instance already uses this subscription."
+msgstr "Другой экземпляр уже использует эту подписку."
+
+msgctxt "LocalPackImportTask"
+msgid "Could not save the subscription and its read key."
+msgstr "Не удалось сохранить подписку и её ключ чтения."
+
+msgctxt "LocalPackImportTask"
+msgid "Preparing an updated copy"
+msgstr "Подготовка обновлённой копии"
+
+msgctxt "LocalPackImportTask"
+msgid "Could not finish the updated copy. The original instance was kept."
+msgstr "Не удалось создать обновлённую копию. Исходный экземпляр сохранён."
+
+msgctxt "QObject"
+msgid "The interrupted pack update has an invalid journal."
+msgstr "Журнал прерванного обновления сборки повреждён."
+
+msgctxt "QObject"
+msgid "The interrupted pack update contains an unsafe file operation."
+msgstr "Журнал прерванного обновления содержит небезопасную операцию с файлом."
+
+msgctxt "QObject"
+msgid "A file changed while a pack update was pending. Restore it before retrying.\n%1"
+msgstr "Файл изменился во время ожидания обновления сборки. Восстановите его и попробуйте снова.\n%1"
+
+msgctxt "QObject"
+msgid "A staged pack file is missing or damaged."
+msgstr "Подготовленный файл отсутствует или повреждён."
+
+msgctxt "QObject"
+msgid "A managed path became unsafe during the pack update."
+msgstr "Путь к файлу сборки стал небезопасным во время обновления."
+
+msgctxt "QObject"
+msgid "A managed file changed during the pack update."
+msgstr "Файл сборки изменился во время обновления."
+
+msgctxt "QObject"
+msgid "Could not finish the staged pack update. Free disk space or close programs using the instance, then retry."
+msgstr "Не удалось завершить подготовленное обновление. Освободите место на диске или закройте программы, использующие экземпляр, и попробуйте снова."
+
+msgctxt "QObject"
+msgid "Could not finalize the pack update journal."
+msgstr "Не удалось завершить запись журнала обновления сборки."
+
+msgctxt "QObject"
+msgid "The pack update staging path is unsafe."
+msgstr "Небезопасный путь к временной папке обновления сборки."
+
+msgctxt "QObject"
+msgid "The Minecraft folder is unsafe for a managed update."
+msgstr "Папка Minecraft небезопасна для обновления сборки."
+
+msgctxt "QObject"
+msgid "The pack update staging path is occupied."
+msgstr "Временный путь для обновления сборки занят."
+
+msgctxt "QObject"
+msgid "The pack update journal path is unsafe."
+msgstr "Небезопасный путь к журналу обновления сборки."
+
+msgctxt "QObject"
+msgid "Could not clean incomplete pack staging."
+msgstr "Не удалось удалить файлы незавершённой подготовки обновления."
+
+msgctxt "QObject"
+msgid "Could not remove the local subscription."
+msgstr "Не удалось удалить локальную подписку."
+
+msgctxt "QObject"
+msgid "The previous managed snapshot is unavailable."
+msgstr "Предыдущий снимок сборки недоступен."
+
+msgctxt "QObject"
+msgid "Could not open the previous managed snapshot."
+msgstr "Не удалось открыть предыдущий снимок сборки."
+
+msgctxt "QObject"
+msgid "The previous snapshot contains an unsafe path."
+msgstr "Предыдущий снимок содержит небезопасный путь."
+
+msgctxt "QObject"
+msgid "Could not read a file before restoring.\n%1"
+msgstr "Не удалось прочитать файл перед восстановлением.\n%1"
+
+msgctxt "QObject"
+msgid "A file was edited after the update. Move or back it up before restoring.\n%1"
+msgstr "Файл был изменён после обновления. Переместите его или сохраните копию перед восстановлением.\n%1"
+
+msgctxt "QObject"
+msgid "The backup path for a local config is unsafe."
+msgstr "Небезопасный путь к резервной копии локальных настроек."
+
+msgctxt "QObject"
+msgid "Could not preserve a config edited after the update.\n%1"
+msgstr "Не удалось сохранить настройки, изменённые после обновления.\n%1"
+
+msgctxt "QObject"
+msgid "The previous pack inventory is damaged."
+msgstr "Список файлов предыдущей сборки повреждён."
+
+msgctxt "QObject"
+msgid "Could not stage a file from the previous snapshot.\n%1"
+msgstr "Не удалось подготовить файл из предыдущего снимка.\n%1"
+
+msgctxt "QObject"
+msgid "The previous pack inventory is invalid."
+msgstr "Список файлов предыдущей сборки некорректен."
+
+msgctxt "QObject"
+msgid "Could not prepare the previous Minecraft and Fabric versions."
+msgstr "Не удалось подготовить предыдущие версии Minecraft и Fabric."
+
+msgctxt "QObject"
+msgid "Could not stage the previous Minecraft and Fabric profile."
+msgstr "Не удалось подготовить предыдущий профиль Minecraft и Fabric."
+
+msgctxt "QObject"
+msgid "Could not stage the previous installed revision."
+msgstr "Не удалось подготовить предыдущую установленную ревизию."
+
+msgctxt "QObject"
+msgid "Could not record the snapshot restore."
+msgstr "Не удалось записать восстановление снимка."
+
+msgctxt "QObject"
+msgid "The staged release does not match this instance's verified subscription."
+msgstr "Подготовленный релиз не соответствует проверенной подписке этого экземпляра."
+
+msgctxt "QObject"
+msgid "Could not create the pack update staging folder."
+msgstr "Не удалось создать временную папку обновления сборки."
+
+msgctxt "QObject"
+msgid "The saved managed file inventory is invalid."
+msgstr "Сохранённый список файлов сборки некорректен."
+
+msgctxt "QObject"
+msgid "A managed file changed to a directory or vice versa. Rename it in the pack before updating."
+msgstr "Файл сборки стал папкой или наоборот. Переименуйте его в сборке перед обновлением."
+
+msgctxt "QObject"
+msgid "A managed path is unsafe or changed letter case.\n%1"
+msgstr "Путь к файлу сборки небезопасен или изменился регистр букв.\n%1"
+
+msgctxt "QObject"
+msgid "Could not inspect a managed path.\n%1"
+msgstr "Не удалось проверить путь к файлу сборки.\n%1"
+
+msgctxt "QObject"
+msgid "A local file occupies a managed path. Move it aside before updating.\n%1"
+msgstr "Локальный файл занимает путь к файлу сборки. Переместите его перед обновлением.\n%1"
+
+msgctxt "QObject"
+msgid "Could not preserve a managed file before updating.\n%1"
+msgstr "Не удалось сохранить файл сборки перед обновлением.\n%1"
+
+msgctxt "QObject"
+msgid "Could not stage a verified managed file.\n%1"
+msgstr "Не удалось подготовить проверенный файл сборки.\n%1"
+
+msgctxt "QObject"
+msgid "The Multiplayer list path is unsafe."
+msgstr "Небезопасный путь к списку серверов."
+
+msgctxt "QObject"
+msgid "Could not prepare the updated Multiplayer entry."
+msgstr "Не удалось подготовить обновлённую запись о сервере."
+
+msgctxt "QObject"
+msgid "Could not stage the updated Multiplayer entry."
+msgstr "Не удалось записать обновлённую запись о сервере во временную папку."
+
+msgctxt "QObject"
+msgid "Could not stage the new Minecraft and Fabric versions. Check for local component patches."
+msgstr "Не удалось подготовить новые версии Minecraft и Fabric. Проверьте, есть ли локальные изменения компонентов."
+
+msgctxt "QObject"
+msgid "Could not stage the new managed inventory."
+msgstr "Не удалось подготовить новый список файлов сборки."
+
+msgctxt "QObject"
+msgid "Could not record the previous managed snapshot."
+msgstr "Не удалось сохранить предыдущий снимок сборки."
+
+msgctxt "QObject"
+msgid "Could not stage the installed subscription revision."
+msgstr "Не удалось подготовить данные об установленной ревизии подписки."
+
+msgctxt "QObject"
+msgid "There is not enough disk space to apply the staged pack update."
+msgstr "На диске недостаточно места для применения подготовленного обновления сборки."
+
+msgctxt "QObject"
+msgid "Could not record the pack update transaction."
+msgstr "Не удалось записать операцию обновления сборки."
+
+msgctxt "QObject"
+msgid "%1 GitHub denied the request or is rate limiting it. Check access or try again later."
+msgstr "%1 GitHub отклонил запрос или ограничил частоту запросов. Проверьте права доступа или попробуйте позже."
+
+msgctxt "QObject"
+msgid "%1 GitHub returned HTTP %2."
+msgstr "%1 GitHub вернул код HTTP %2."
+
+msgctxt "QObject"
+msgid "%1 Could not reach GitHub before the request ended."
+msgstr "%1 Не удалось связаться с GitHub до завершения запроса."
+
+msgctxt "QObject"
+msgid "Another publish is already in progress, or the instance does not allow locking."
+msgstr "Другая публикация уже выполняется или экземпляр не удалось заблокировать."
+
+msgctxt "QObject"
+msgid "The instance's saved publishing details could not be read."
+msgstr "Не удалось прочитать сохранённые данные публикации экземпляра."
+
+msgctxt "QObject"
+msgid "This instance is already linked to a different publishing identity. Reopen the publish dialog and use the saved identity."
+msgstr "Экземпляр уже связан с другой учётной записью издателя. Откройте окно публикации заново и используйте сохранённые данные."
+
+msgctxt "QObject"
+msgid "Enter a valid public GitHub repository and key generation."
+msgstr "Укажите корректный публичный репозиторий GitHub и поколение ключа."
+
+msgctxt "QObject"
+msgid "Save a valid GitHub token for this repository in Publishing Credentials."
+msgstr "Сохраните действующий токен GitHub для этого репозитория в разделе «Данные для публикации»."
+
+msgctxt "QObject"
+msgid "Could not determine a valid pack ID."
+msgstr "Не удалось определить корректный ID сборки."
+
+msgctxt "QObject"
+msgid "Could not reserve a new pack identity in the system credential store."
+msgstr "Не удалось зарезервировать идентификатор новой сборки в системном хранилище учётных данных."
+
+msgctxt "QObject"
+msgid "Could not save new pack keys to the system credential store."
+msgstr "Не удалось сохранить новые ключи сборки в системном хранилище учётных данных."
+
+msgctxt "QObject"
+msgid "Could not load the keys for this pack. Restore the correct keys in Publishing Credentials."
+msgstr "Не удалось загрузить ключи сборки. Восстановите нужные ключи в разделе «Данные для публикации»."
+
+msgctxt "QObject"
+msgid "Publish the pack before rotating its invite."
+msgstr "Опубликуйте сборку перед заменой кода приглашения."
+
+msgctxt "QObject"
+msgid "Could not save the replacement pack key."
+msgstr "Не удалось сохранить новый ключ сборки."
+
+msgctxt "QObject"
+msgid "Could not load the saved replacement pack key."
+msgstr "Не удалось загрузить сохранённый новый ключ сборки."
+
+msgctxt "QObject"
+msgid "Could not save the new publishing identity to the instance."
+msgstr "Не удалось сохранить новые данные публикации в экземпляре."
+
+msgctxt "QObject"
+msgid "The working backup changed. Reopen Pack history and try again."
+msgstr "Рабочая резервная копия изменилась. Откройте «История сборки» снова и повторите попытку."
+
+msgctxt "QObject"
+msgid "The release is current on GitHub, but the launcher could not save its publishing details locally."
+msgstr "Релиз уже опубликован на GitHub, но лаунчер не смог сохранить данные публикации локально."
+
+msgctxt "QObject"
+msgid "Invalid publishing repository or credentials."
+msgstr "Некорректный репозиторий публикации или данные доступа."
+
+msgctxt "QObject"
+msgid "Invalid replacement pack key."
+msgstr "Некорректный новый ключ сборки."
+
+msgctxt "QObject"
+msgid "Could not load the publisher's signing key."
+msgstr "Не удалось загрузить ключ подписи издателя."
+
+msgctxt "QObject"
+msgid "Could not open the publishing repository."
+msgstr "Не удалось открыть репозиторий публикации."
+
+msgctxt "QObject"
+msgid "The publishing repository must be public and have a default branch."
+msgstr "Репозиторий публикации должен быть публичным и иметь ветку по умолчанию."
+
+msgctxt "QObject"
+msgid "Could not read the current release."
+msgstr "Не удалось прочитать текущий релиз."
+
+msgctxt "QObject"
+msgid "The current release is missing, stale, or does not match the saved publisher identity."
+msgstr "Текущий релиз отсутствует, устарел или не соответствует сохранённым данным издателя."
+
+msgctxt "QObject"
+msgid "This pack has reached the highest supported revision."
+msgstr "Достигнута максимально поддерживаемая ревизия сборки."
+
+msgctxt "QObject"
+msgid "Could not create private staging for the pack."
+msgstr "Не удалось создать закрытую временную папку для сборки."
+
+msgctxt "QObject"
+msgid "Could not verify the current release asset with the saved pack key."
+msgstr "Не удалось проверить файл текущего релиза сохранённым ключом сборки."
+
+msgctxt "QObject"
+msgid "Could not encrypt the snapshot."
+msgstr "Не удалось зашифровать снимок."
+
+msgctxt "QObject"
+msgid "Could not hash the encrypted snapshot."
+msgstr "Не удалось вычислить контрольную сумму зашифрованного снимка."
+
+msgctxt "QObject"
+msgid "Could not create the encrypted release."
+msgstr "Не удалось создать зашифрованный релиз."
+
+msgctxt "QObject"
+msgid "GitHub did not return the expected public release."
+msgstr "GitHub не вернул ожидаемый публичный релиз."
+
+msgctxt "QObject"
+msgid "GitHub did not confirm the encrypted asset's size and SHA-256."
+msgstr "GitHub не подтвердил размер и контрольную сумму SHA-256 зашифрованного файла."
+
+msgctxt "QObject"
+msgid "Could not determine whether the encrypted upload completed."
+msgstr "Не удалось выяснить, завершилась ли выгрузка зашифрованного файла."
+
+msgctxt "QObject"
+msgid "GitHub did not return a valid release asset list."
+msgstr "GitHub не вернул корректный список файлов релиза."
+
+msgctxt "QObject"
+msgid "Could not upload the encrypted pack."
+msgstr "Не удалось выгрузить зашифрованную сборку."
+
+msgctxt "QObject"
+msgid "GitHub did not complete the encrypted upload. Try publishing again."
+msgstr "GitHub не завершил выгрузку зашифрованной сборки. Попробуйте опубликовать её снова."
+
+msgctxt "QObject"
+msgid "Could not sign the current-release record."
+msgstr "Не удалось подписать запись о текущем релизе."
+
+msgctxt "QObject"
+msgid "Could not update the current-release record."
+msgstr "Не удалось обновить запись о текущем релизе."
+
+msgctxt "QObject"
+msgid "Could not confirm the current release after the update. Reopen Publish update to check before trying again."
+msgstr "Не удалось подтвердить текущий релиз после обновления. Откройте «Опубликовать обновление» и проверьте релиз перед повторной попыткой."
+
+msgctxt "QObject"
+msgid "The current release changed during publishing. Reopen Publish update and try again."
+msgstr "Текущий релиз изменился во время публикации. Откройте «Опубликовать обновление» снова и повторите попытку."
+
+msgctxt "QObject"
+msgid "GitHub did not confirm the current-release update. Reopen Publish update to check the current release."
+msgstr "GitHub не подтвердил обновление записи о текущем релизе. Откройте «Опубликовать обновление», чтобы проверить текущий релиз."
+
+msgctxt "QObject"
+msgid "Another publishing operation is in progress."
+msgstr "Выполняется другая операция публикации."
+
+msgctxt "QObject"
+msgid "The current publication or its keys are unavailable. Reopen Pack history and try again."
+msgstr "Текущая публикация или её ключи недоступны. Откройте «История сборки» снова и повторите попытку."
+
+msgctxt "QObject"
+msgid "GitHub did not return the expected signed current release."
+msgstr "GitHub не вернул ожидаемый подписанный текущий релиз."
+
+msgctxt "QObject"
+msgid "Could not stage the working backup."
+msgstr "Не удалось подготовить рабочую резервную копию."
+
+msgctxt "QObject"
+msgid "The current release could not be verified as a working backup."
+msgstr "Не удалось подтвердить, что текущий релиз подходит для рабочей резервной копии."
+
+msgctxt "QObject"
+msgid "Could not save the encrypted backup."
+msgstr "Не удалось сохранить зашифрованную резервную копию."
+
+msgctxt "QObject"
+msgid "Could not save the working release selection."
+msgstr "Не удалось сохранить выбор рабочего релиза."
+
+msgctxt "QObject"
+msgid "The working backup or its original read key is unavailable."
+msgstr "Рабочая резервная копия или её исходный ключ чтения недоступны."
+
+msgctxt "QObject"
+msgid "No verified working backup is available."
+msgstr "Проверенная рабочая резервная копия недоступна."
+
+msgctxt "QObject"
+msgid "The saved working backup is missing or damaged."
+msgstr "Сохранённая рабочая резервная копия отсутствует или повреждена."
+
+msgctxt "QObject"
+msgid "Could not decrypt the saved working backup."
+msgstr "Не удалось расшифровать сохранённую рабочую резервную копию."
+
+msgctxt "QObject"
+msgid "The pack subscription details are invalid."
+msgstr "Данные подписки на сборку некорректны."
+
+msgctxt "QObject"
+msgid "The subscription key reference is invalid."
+msgstr "Некорректная ссылка на ключ подписки."
+
+msgctxt "QObject"
+msgid "Could not find the current pack release."
+msgstr "Не удалось найти текущий релиз сборки."
+
+msgctxt "QObject"
+msgid "The current release could not be verified with this invite's publisher key."
+msgstr "Не удалось проверить текущий релиз ключом издателя из этого приглашения."
+
+msgctxt "QObject"
+msgid "A new invite is required. Ask the publisher for the current code."
+msgstr "Требуется новое приглашение. Запросите у издателя актуальный код."
+
+msgctxt "QObject"
+msgid "The signed release uses an older key generation than this invite."
+msgstr "Подписанный релиз использует более старое поколение ключа, чем это приглашение."
+
+msgctxt "QObject"
+msgid "GitHub returned a stale or conflicting signed release."
+msgstr "GitHub вернул устаревший или конфликтующий подписанный релиз."
+
+msgctxt "QObject"
+msgid "Could not save the verified pack revision."
+msgstr "Не удалось сохранить проверенную ревизию сборки."
+
+msgctxt "QObject"
+msgid "The pack read key is unavailable. Check your subscription invite."
+msgstr "Ключ чтения сборки недоступен. Проверьте код приглашения."
+
+msgctxt "QObject"
+msgid "Could not verify or decrypt the current pack asset."
+msgstr "Не удалось проверить или расшифровать файл текущей сборки."
+
+msgctxt "QObject"
+msgid "Could not create private staging for preview validation."
+msgstr "Не удалось создать закрытую временную папку для проверки предпросмотра."
+
+msgctxt "QObject"
+msgid "The pack manifest does not match the signed release."
+msgstr "Манифест сборки не соответствует подписанному релизу."
+
+msgctxt "QObject"
+msgid "Enter a valid ShanyraqMC invite code."
+msgstr "Введите действительный код приглашения ShanyraqMC."
+
+msgctxt "QObject"
+msgid "Select a newer local bundle for this pack."
+msgstr "Выберите более новую локальную версию этой сборки."
+
+msgctxt "QObject"
+msgid "This local update requires the same Minecraft and Fabric Loader versions. Import a new instance for a version change."
+msgstr "Для локального обновления нужны те же версии Minecraft и загрузчика Fabric. Для смены версий импортируйте отдельный экземпляр."
+
+msgctxt "QObject"
+msgid "The instance contains a link, unsupported file, or conflicting path. The original instance was kept."
+msgstr "Экземпляр содержит ссылку, неподдерживаемый файл или конфликтующий путь. Исходный экземпляр сохранён."
+
+msgctxt "QObject"
+msgid "Could not copy the instance. The original instance was kept."
+msgstr "Не удалось скопировать экземпляр. Исходный экземпляр сохранён."
+
+msgctxt "QObject"
+msgid "The installed managed inventory is invalid."
+msgstr "Список установленных файлов сборки некорректен."
+
+msgctxt "QObject"
+msgid "Could not check an existing managed path."
+msgstr "Не удалось проверить существующий путь к файлу сборки."
+
+msgctxt "QObject"
+msgid "Could not preserve a local config before replacing or removing it."
+msgstr "Не удалось сохранить локальный файл настроек перед заменой или удалением."
+
+msgctxt "QObject"
+msgid "Could not replace or remove a managed file in the copy."
+msgstr "Не удалось заменить или удалить файл сборки в копии."
+
+msgctxt "QObject"
+msgid "Could not install a verified file into the copy."
+msgstr "Не удалось установить проверенный файл в копию."
+
+msgctxt "QObject"
+msgid "The pack settings do not form a valid v1 manifest."
+msgstr "Из настроек сборки не получается сформировать корректный манифест версии 1."
+
+msgctxt "QObject"
+msgid "Choose a new file in a writable directory."
+msgstr "Выберите новый файл в папке с правом записи."
+
+msgctxt "QObject"
+msgid "Could not write the snapshot manifest."
+msgstr "Не удалось записать манифест снимка."
+
+msgctxt "QObject"
+msgid "The snapshot exceeds the pack file count limit."
+msgstr "В снимке превышено допустимое число файлов сборки."
+
+msgctxt "QObject"
+msgid "The snapshot contains an invalid path or exceeds the size limit."
+msgstr "В снимке указан некорректный путь или превышен допустимый размер."
+
+msgctxt "QObject"
+msgid "A selected file became a link. Refresh the preview and try again."
+msgstr "Выбранный файл стал ссылкой. Обновите предпросмотр и попробуйте снова."
+
+msgctxt "QObject"
+msgid "A selected file changed or could not be read. Refresh the preview and try again."
+msgstr "Выбранный файл изменился или его не удалось прочитать. Обновите предпросмотр и попробуйте снова."
+
+msgctxt "QObject"
+msgid "Could not add a selected file to the snapshot."
+msgstr "Не удалось добавить выбранный файл в снимок."
+
+msgctxt "QObject"
+msgid "A pinned download changed or could not be read. Refresh the preview and try again."
+msgstr "Файл из зафиксированного источника изменился или его не удалось прочитать. Обновите предпросмотр и попробуйте снова."
+
+msgctxt "QObject"
+msgid "Could not finish the pack snapshot."
+msgstr "Не удалось завершить создание снимка сборки."
+
+msgctxt "QObject"
+msgid "Could not save the verified snapshot."
+msgstr "Не удалось сохранить проверенный снимок."
+
+msgctxt "QObject"
+msgid "The backup belongs to a different pack."
+msgstr "Резервная копия относится к другой сборке."
+
+msgctxt "QObject"
+msgid "Could not open a local pack ZIP within the 512 MiB limit."
+msgstr "Не удалось открыть ZIP-архив локальной сборки с ограничением 512 МиБ."
+
+msgctxt "QObject"
+msgid "Could not create the pack staging folder."
+msgstr "Не удалось создать временную папку сборки."
+
+msgctxt "QObject"
+msgid "The pack has an unsupported ZIP entry, duplicate path, or size limit violation."
+msgstr "В ZIP-архиве сборки есть неподдерживаемая запись, повторяющийся путь или превышен допустимый размер."
+
+msgctxt "QObject"
+msgid "Could not read the pack manifest within the size limit."
+msgstr "Не удалось прочитать манифест сборки в пределах допустимого размера."
+
+msgctxt "QObject"
+msgid "The pack contains an unexpected or unsafe ZIP entry."
+msgstr "В ZIP-архиве сборки есть непредусмотренная или небезопасная запись."
+
+msgctxt "QObject"
+msgid "Could not stage a bundled file within its declared size."
+msgstr "Не удалось подготовить файл из сборки в пределах заявленного размера."
+
+msgctxt "QObject"
+msgid "The local pack manifest or ZIP is invalid."
+msgstr "Манифест локальной сборки или ZIP-архив некорректен."
+
+msgctxt "QObject"
+msgid "The pack manifest exceeds the file count limit."
+msgstr "В манифесте сборки превышено допустимое число файлов."
+
+msgctxt "QObject"
+msgid "The manifest has an invalid, conflicting, or oversized file entry."
+msgstr "В манифесте есть некорректная или конфликтующая запись о файле либо файл слишком велик."
+
+msgctxt "QObject"
+msgid "The manifest contains a file and directory with the same path."
+msgstr "В манифесте есть файл и папка с одинаковым путём."
+
+msgctxt "QObject"
+msgid "A bundled file is missing or failed its size or SHA-256 check."
+msgstr "Файл из сборки отсутствует или не прошёл проверку размера либо контрольной суммы SHA-256."
+
+msgctxt "QObject"
+msgid "The manifest requests a download from an unsupported URL."
+msgstr "Манифест требует скачать файл с неподдерживаемого URL."
+
+msgctxt "QObject"
+msgid "The manifest specifies an unsupported file source."
+msgstr "В манифесте указан неподдерживаемый источник файла."
+
+msgctxt "QObject"
+msgid "The pack ZIP contains files absent from the manifest."
+msgstr "В ZIP-архиве сборки есть файлы, не указанные в манифесте."
+
+msgctxt "InstanceView"
+msgid "Subscribed instances"
+msgstr "Подписки"
+
+msgctxt "MainWindow"
+msgid "Unsubscribe…"
+msgstr "Отписаться…"
+
+msgctxt "MainWindow"
+msgid "Unsubscribe"
+msgstr "Отписаться"
+
+msgctxt "MainWindow"
+msgid "Close Minecraft or wait for the pack operation to finish."
+msgstr "Закройте Minecraft или дождитесь окончания операции со сборкой."
+
+msgctxt "MainWindow"
+msgid "Stop receiving pack updates for this instance?"
+msgstr "Прекратить получать обновления сборки для этого экземпляра?"
+
+msgctxt "MainWindow"
+msgid "Keep local instance"
+msgstr "Оставить локальный экземпляр"
+
+msgctxt "MainWindow"
+msgid "Move instance to trash"
+msgstr "Переместить экземпляр в корзину"
+
+msgctxt "MainWindow"
+msgid "Moving to trash"
+msgstr "Перемещение в корзину"
+
+msgctxt "MainWindow"
+msgid "Unsubscribe failed"
+msgstr "Не удалось отписаться"
+
+msgctxt "MainWindow"
+msgid "Instance kept"
+msgstr "Экземпляр сохранён"
+
+msgctxt "MainWindow"
+msgid "The instance was unsubscribed but could not be moved to trash."
+msgstr "Подписка отменена, но экземпляр не удалось переместить в корзину."
+
+msgctxt "MainWindow"
+msgid "Join with &invite"
+msgstr "Подключиться по &коду"
+
+msgctxt "MainWindow"
+msgid "Create a new account"
+msgstr "Создать учётную запись"
+
+msgctxt "CustomPage"
+msgid "Custom"
+msgstr "Пользовательский"
+
+msgctxt "NewInstanceDialog"
+msgid "Other options"
+msgstr "Другие варианты"
+
+msgctxt "NewInstanceDialog"
+msgid "This group is used if you later unsubscribe and keep the instance."
+msgstr "Эта группа будет использована, если вы отмените подписку и оставите экземпляр."
+
+msgctxt "NewInstanceDialog"
+msgid "Install pack"
+msgstr "Установить сборку"
+
+msgctxt "NewInstanceDialog"
+msgid "OK"
+msgstr "ОК"
+
+msgctxt "QObject"
+msgid "Ungrouped"
+msgstr "Без группы"
+
+msgctxt "CustomPage"
+msgid "Vanilla Minecraft"
+msgstr "Обычный Minecraft"
+
+msgctxt "CustomPage"
+msgid "Mod Loader"
+msgstr "Загрузчик модов"
+
+msgctxt "CustomPage"
+msgid "None"
+msgstr "Без загрузчика"
+
+msgctxt "CustomPage"
+msgid "NeoForge"
+msgstr "NeoForge"
+
+msgctxt "CustomPage"
+msgid "Forge"
+msgstr "Forge"
+
+msgctxt "CustomPage"
+msgid "Fabric"
+msgstr "Fabric"
+
+msgctxt "CustomPage"
+msgid "Quilt"
+msgstr "Quilt"
+
+msgctxt "CustomPage"
+msgid "LiteLoader"
+msgstr "LiteLoader"
+
+msgctxt "CustomPage"
+msgid "Refresh"
+msgstr "Обновить"
+
+msgctxt "ImportPage"
+msgid "Supported files"
+msgstr "Поддерживаемые файлы"
+
+msgctxt "ImportPage"
+msgid "ShanyraqMC local pack"
+msgstr "Локальная сборка ShanyraqMC"
+
+msgctxt "ImportPage"
+msgid "Supported pack formats"
+msgstr "Поддерживаемые форматы сборок"
+
+msgctxt "ImportPage"
+msgid "- ShanyraqMC packs (.clpack, local files only)"
+msgstr "- Сборки ShanyraqMC (.clpack, только локальные файлы)"
+
+msgctxt "JavaSettingsWidget"
+msgid "Memory · Pack recommends %1 MiB"
+msgstr "Память · Рекомендация сборки: %1 МиБ"
+
+msgctxt "JavaSettingsWidget"
+msgid "Memory · Pack recommends %1 MiB, adjusted to %2 MiB"
+msgstr "Память · Рекомендация сборки: %1 МиБ, выделено %2 МиБ"
+
+msgctxt "LaunchController"
+msgid "Close Minecraft or wait for the current pack operation before launching this instance."
+msgstr "Закройте Minecraft или дождитесь окончания текущей операции со сборкой перед запуском этого экземпляра."
+
+msgctxt "LaunchController"
+msgid "Cancel"
+msgstr "Отмена"
+
+msgctxt "LaunchController"
+msgid "The pack update did not finish."
+msgstr "Обновление сборки не завершилось."
+
+msgctxt "LaunchController"
+msgid "Pack update failed"
+msgstr "Ошибка обновления сборки"
+
+msgctxt "LaunchController"
+msgid "Retry"
+msgstr "Повторить"
+
+msgctxt "LaunchController"
+msgid "Play installed version"
+msgstr "Запустить установленную версию"
+
+msgctxt "LaunchController"
+msgid "The server may require a newer pack revision."
+msgstr "Серверу может требоваться более новая ревизия сборки."
+
+msgctxt "LaunchController"
+msgid "The installed mod list for this subscription is missing or inconsistent. Check the invite and reinstall the pack if needed."
+msgstr "Список установленных модов этой подписки отсутствует или повреждён. Проверьте приглашение и при необходимости переустановите сборку."
+
+msgctxt "LaunchController"
+msgid "Installed pack could not be verified"
+msgstr "Не удалось проверить установленную сборку"
+
+msgctxt "LaunchController"
+msgid "Could not load the updated Minecraft and Fabric profile."
+msgstr "Не удалось загрузить обновлённый профиль Minecraft и Fabric."
+
+msgctxt "LaunchController"
+msgid "Extra mods in a subscribed pack"
+msgstr "Лишние моды в подписанной сборке"
+
+msgctxt "LaunchController"
+msgid "These mods are outside the publisher's installed mod list. Move them to a held-mods folder inside this instance before launching?"
+msgstr "Этих модов нет в списке файлов издателя. Переместить их в папку held-mods этого экземпляра перед запуском?"
+
+msgctxt "LaunchController"
+msgid "\n…and %1 more"
+msgstr "\nЕщё: %1"
+
+msgctxt "LaunchController"
+msgid "Move Mods and Continue"
+msgstr "Переместить моды и продолжить"
+
+msgctxt "LaunchController"
+msgid "Could not move all extra mods. Check the mods folder and any held-mods folders in the instance."
+msgstr "Не удалось переместить все лишние моды. Проверьте папки mods и held-mods в экземпляре."
+
+msgctxt "LaunchController"
+msgid "Use a Microsoft account in online mode with Ely.by patching disabled to join this server."
+msgstr "Для входа на этот сервер используйте аккаунт Microsoft в сетевом режиме с отключённой поддержкой Ely.by."
+
+msgctxt "LaunchController"
+msgid "Use an Ely.by account in online mode with Ely.by patching enabled to join this server."
+msgstr "Для входа на этот сервер используйте аккаунт Ely.by в сетевом режиме с включённой поддержкой Ely.by."
+
+msgctxt "LaunchController"
+msgid "Server sign-in mismatch"
+msgstr "Способ входа не подходит для сервера"
+
+msgctxt "LaunchController"
+msgid "Launch anyway"
+msgstr "Всё равно запустить"
+
+msgctxt "LaunchController"
+msgid "You can still open Minecraft for singleplayer."
+msgstr "Вы по-прежнему можете запустить Minecraft для одиночной игры."
+
+msgctxt "LaunchController"
+msgid "Minecraft launch failed"
+msgstr "Не удалось запустить Minecraft"
+
+msgctxt "LaunchController"
+msgid "You can try the previous local pack. The server may require the latest version. If you opened a world in a newer Minecraft version, restore its world backup before reopening it."
+msgstr "Можно попробовать предыдущую локальную сборку. Серверу может потребоваться последняя версия. Если мир уже открывался в более новой версии Minecraft, восстановите его из резервной копии перед повторным открытием."
+
+msgctxt "LaunchController"
+msgid "Restore and play previous pack"
+msgstr "Восстановить и запустить предыдущую сборку"
+
+msgctxt "LaunchController"
+msgid "Could not load the restored Minecraft and Fabric profile."
+msgstr "Не удалось загрузить восстановленный профиль Minecraft и Fabric."
+
+msgctxt "LaunchController"
+msgid "Pack restore failed"
+msgstr "Ошибка восстановления сборки"
+
+msgctxt "InstanceList"
+msgid "%1 Instance (Subscribed)"
+msgstr "Экземпляр «%1» (подписка)"
+
+msgctxt "InstanceList"
+msgid "%1 Instance"
+msgstr "Экземпляр «%1»"
+
+msgctxt "InstanceCopyTask"
+msgid "Could not detach the copied instance from its subscription."
+msgstr "Не удалось отключить подписку в копии экземпляра."
+
+msgctxt "LauncherPartLaunch"
+msgid "Could not record the managed Minecraft process."
+msgstr "Не удалось сохранить сведения о процессе Minecraft для этой сборки."
