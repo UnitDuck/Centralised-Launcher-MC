@@ -152,8 +152,7 @@ PrismUpdaterApp::PrismUpdaterApp(int& argc, char** argv) : QApplication(argc, ar
         }
 #endif
     } else {
-        QDir foo(FS::PathCombine(QStandardPaths::writableLocation(QStandardPaths::AppDataLocation), ".."));
-        m_dataPath = foo.absolutePath();
+        m_dataPath = FS::launcherDataPath();
         adjustedBy = "Persistent data path";
 
 #ifndef Q_OS_MACOS

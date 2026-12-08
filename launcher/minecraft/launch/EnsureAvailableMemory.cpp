@@ -19,6 +19,7 @@
 #include "EnsureAvailableMemory.h"
 
 #include "HardwareInfo.h"
+#include "minecraft/ManagedPackBundle.h"
 #include "ui/dialogs/CustomMessageBox.h"
 
 EnsureAvailableMemory::EnsureAvailableMemory(LaunchTask* parent, MinecraftInstance* instance) : LaunchStep(parent), m_instance(instance) {}
@@ -75,9 +76,7 @@ void EnsureAvailableMemory::executeTask()
         return;
     }
 
-    const uint64_t settingMin = m_instance->settings()->get("MinMemAlloc").toUInt();
-    const uint64_t settingMax = m_instance->settings()->get("MaxMemAlloc").toUInt();
-    const uint64_t max = std::max(settingMin, settingMax);
+    const auto max = static_cast<uint64_t>(qMax(0, ManagedPack::effectiveRam(m_instance).second));
 
     if (static_cast<double>(max) * 0.9 > static_cast<double>(available)) {
         bool shouldAbort = false;

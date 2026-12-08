@@ -30,7 +30,17 @@
      <item>
       <widget class="QLabel" name="label">
        <property name="text">
-        <string>The following file types are implemented (both for local files and URLs):</string>
+        <string>Supported pack formats</string>
+       </property>
+       <property name="alignment">
+        <set>Qt::AlignCenter</set>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QLabel" name="centralisedPackLabel">
+       <property name="text">
+        <string>- CentralisedMC packs (.clpack, local files only)</string>
        </property>
        <property name="alignment">
         <set>Qt::AlignCenter</set>

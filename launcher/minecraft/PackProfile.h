@@ -116,6 +116,7 @@ class PackProfile : public QAbstractListModel {
 
     /// reload the list, reload all components, resolve dependencies
     Result reload(Net::Mode netmode);
+    Result reload(Net::Mode netmode, bool replacedOnDisk);
 
     // reload all components, resolve dependencies
     void resolve(Net::Mode netmode);

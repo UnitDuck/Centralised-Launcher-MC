@@ -87,7 +87,8 @@ class InstanceList : public QAbstractListModel {
     enum AdditionalRoles {
         GroupRole = Qt::UserRole,
         InstancePointerRole = 0x34B1CB48,  ///< Return pointer to real instance
-        InstanceIDRole = 0x34B1CB49        ///< Return id if the instance
+        InstanceIDRole = 0x34B1CB49,        ///< Return id of the instance
+        SubscribedRole
     };
     /*!
      * \brief Error codes returned by functions in the InstanceList class.

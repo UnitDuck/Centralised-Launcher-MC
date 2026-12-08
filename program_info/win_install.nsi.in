@@ -8,10 +8,10 @@ AllowSkipFiles off
 Unicode true
 
 Name "@Launcher_DisplayName@"
-InstallDir "$LOCALAPPDATA\Programs\@Launcher_CommonName@"
+InstallDir "$LOCALAPPDATA\Programs\@Launcher_DisplayName@"
 InstallDirRegKey HKCU "Software\@Launcher_CommonName@" "InstallDir"
 RequestExecutionLevel user
-OutFile "../PineconeMC-Setup.exe"
+OutFile "../@Launcher_DisplayName@-Setup.exe"
 
 !define MUI_ICON "../@Launcher_Branding_ICO@"
 
@@ -114,17 +114,6 @@ VIAddVersionKey /LANG=${LANG_ENGLISH} "FileDescription" "@Launcher_DisplayName@ 
 VIAddVersionKey /LANG=${LANG_ENGLISH} "LegalCopyright" "@Launcher_Copyright@"
 VIAddVersionKey /LANG=${LANG_ENGLISH} "FileVersion" "@Launcher_VERSION_NAME4@"
 VIAddVersionKey /LANG=${LANG_ENGLISH} "ProductVersion" "@Launcher_VERSION_NAME4@"
-
-;--------------------------------
-; Conditional comp with file exist
-
-!macro CompileTimeIfFileExist path define
-!tempfile tmpinc
-!system 'IF EXIST "${path}" echo !define ${define} > "${tmpinc}"'
-!include "${tmpinc}"
-!delfile "${tmpinc}"
-!undef tmpinc
-!macroend
 
 ;--------------------------------
 ; Shell Associate Macros
@@ -350,20 +339,6 @@ Section "" UninstallPrevious
 SectionEnd
 
 ;------------------------------------
-; include nice plugins
-
-; NScurl - curl in NSIS
-; used for MSVS redist download
-; extract to ../NSISPlugins/NScurl
-; https://github.com/negrutiu/nsis-nscurl/releases/latest/download/NScurl.zip
-!insertmacro CompileTimeIfFileExist "../NSISPlugins/NScurl/Plugins/" haveNScurl
-!ifdef haveNScurl
-!AddPluginDir /x86-unicode     "../NSISPlugins/NScurl/Plugins/x86-unicode"
-!AddPluginDir /x86-ansi        "../NSISPlugins/NScurl/Plugins/x86-ansi"
-!AddPluginDir /amd64-unicode   "../NSISPlugins/NScurl/Plugins/amd64-unicode"
-!endif
-
-;------------------------------------
 
 ; The stuff to install
 Section "@Launcher_DisplayName@"
@@ -418,8 +393,6 @@ Section "@Launcher_DisplayName@"
   ${EndIf}
 
 SectionEnd
-
-@Launcher_MSVC_Redist_NSIS_Section@
 
 Section "Start Menu Shortcut" SM_SHORTCUTS
 

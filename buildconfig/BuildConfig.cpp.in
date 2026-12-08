@@ -49,7 +49,7 @@ Config::Config()
     LAUNCHER_CONFIGFILE = "@Launcher_ConfigFile@";
     LAUNCHER_GIT = "@Launcher_Git@";
     LAUNCHER_APPID = "@Launcher_AppID@";
-    LAUNCHER_SVGFILENAME = "@Launcher_SVGFileName@";
+    LAUNCHER_ICONFILE = "@Launcher_IconFileName@";
     LAUNCHER_ENVNAME = "@Launcher_ENVName@";
 
     USER_AGENT = "@Launcher_UserAgent@";

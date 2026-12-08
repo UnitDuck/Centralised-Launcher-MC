@@ -53,7 +53,7 @@ class Config {
     QString LAUNCHER_CONFIGFILE;
     QString LAUNCHER_GIT;
     QString LAUNCHER_APPID;
-    QString LAUNCHER_SVGFILENAME;
+    QString LAUNCHER_ICONFILE;
     QString LAUNCHER_ENVNAME;
 
     /// The major version number.

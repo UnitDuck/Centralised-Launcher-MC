@@ -153,6 +153,8 @@ class BaseInstance : public QObject {
 
     QString iconKey() const;
     void setIconKey(QString val);
+    static constexpr auto SubscriptionIconKey = "shanyraq";
+    bool isSubscribed() const;
 
     QString notes() const;
     void setNotes(QString val);

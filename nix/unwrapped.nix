@@ -9,6 +9,7 @@
   kdePackages,
   libnbtplusplus,
   ninja,
+  openssl,
   qrencode,
   self,
   stripJavaArchivesHook,
@@ -75,6 +76,7 @@ stdenv.mkDerivation {
     kdePackages.qtnetworkauth
     qrencode
     libarchive
+    openssl
     tomlplusplus
     zlib
   ]

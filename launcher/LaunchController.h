@@ -35,6 +35,7 @@
 
 #pragma once
 #include <BaseInstance.h>
+#include <QLockFile>
 #include <tools/BaseProfiler.h>
 
 #include "minecraft/auth/MinecraftAccount.h"
@@ -76,6 +77,7 @@ class LaunchController : public Task {
     void login();
     void launchInstance();
     void decideAccount();
+    bool confirmServerLogin() const;
     LaunchDecision decideLaunchMode();
     bool askPlayDemo() const;
     QString askOfflineName(const QString& playerName, bool* ok = nullptr);
@@ -100,4 +102,6 @@ class LaunchController : public Task {
     AuthSessionPtr m_session = nullptr;
     LaunchTask* m_launcher = nullptr;
     MinecraftTarget::Ptr m_targetToJoin = nullptr;
+    std::unique_ptr<QLockFile> m_subscriptionLock;
+    bool m_usingPreviousSnapshot = false;
 };

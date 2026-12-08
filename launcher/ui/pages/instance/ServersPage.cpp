@@ -134,6 +134,25 @@ static std::unique_ptr<nbt::tag_compound> parseServersDat(const QString& filenam
     }
 }
 
+QList<QPair<QString, QString>> ServersPage::savedServerEntries(const QString& path)
+{
+    QList<QPair<QString, QString>> entries;
+    const auto data = parseServersDat(path);
+    if (!data || !data->has_key("servers", nbt::tag_type::List))
+        return entries;
+    const auto& servers = data->at("servers").as<nbt::tag_list>();
+    for (const auto& entry : servers) {
+        if (entry.get_type() != nbt::tag_type::Compound)
+            continue;
+        const auto& server = entry.as<nbt::tag_compound>();
+        if (server.has_key("name", nbt::tag_type::String) && server.has_key("ip", nbt::tag_type::String)) {
+            entries.append({ QString::fromStdString(std::string(server.at("name"))),
+                             QString::fromStdString(std::string(server.at("ip"))) });
+        }
+    }
+    return entries;
+}
+
 static bool serializeServerDat(const QString& filename, nbt::tag_compound* levelInfo)
 {
     try {
@@ -148,6 +167,60 @@ static bool serializeServerDat(const QString& filename, nbt::tag_compound* level
     } catch (...) {
         return false;
     }
+}
+
+bool ServersPage::seedServerEntry(const QString& path, const QString& name, const QString& address)
+{
+    auto data = QFileInfo::exists(path) ? parseServersDat(path) : std::make_unique<nbt::tag_compound>();
+    if (!data)
+        return false;
+    if (!data->has_key("servers"))
+        data->insert("servers", nbt::tag_list());
+    if (!data->has_key("servers", nbt::tag_type::List))
+        return false;
+    auto& entries = data->at("servers").as<nbt::tag_list>();
+    if (entries.size() != 0 && entries.at(0).get_type() != nbt::tag_type::Compound)
+        return false;
+    for (const auto& existing : entries) {
+        const auto& server = existing.as<nbt::tag_compound>();
+        if (server.has_key("name", nbt::tag_type::String) && server.has_key("ip", nbt::tag_type::String) &&
+            std::string(server.at("name")) == name.toStdString() && std::string(server.at("ip")) == address.toStdString())
+            return true;
+    }
+    nbt::tag_compound entry;
+    Server(name, address).serialize(entry);
+    entries.push_back(std::move(entry));
+    return serializeServerDat(path, data.get());
+}
+
+bool ServersPage::updateSeededServer(const QString& path, const QPair<QString, QString>& previous, const QPair<QString, QString>& next,
+                                     bool& updated)
+{
+    updated = false;
+    if (previous == next || !QFileInfo::exists(path))
+        return true;
+    const auto data = parseServersDat(path);
+    if (!data || !data->has_key("servers", nbt::tag_type::List))
+        return false;
+    nbt::tag_compound* match = nullptr;
+    for (auto& entry : data->at("servers").as<nbt::tag_list>()) {
+        if (entry.get_type() != nbt::tag_type::Compound)
+            return false;
+        auto& server = entry.as<nbt::tag_compound>();
+        if (!server.has_key("name", nbt::tag_type::String) || !server.has_key("ip", nbt::tag_type::String))
+            continue;
+        const auto saved = qMakePair(QString::fromStdString(std::string(server.at("name"))), QString::fromStdString(std::string(server.at("ip"))));
+        if (saved == next || (saved == previous && match))
+            return true;
+        if (saved == previous)
+            match = &server;
+    }
+    if (!match)
+        return true;
+    (*match)["name"] = next.first.toStdString();
+    (*match)["ip"] = next.second.toStdString();
+    updated = serializeServerDat(path, data.get());
+    return updated;
 }
 
 class ServersModel : public QAbstractListModel {

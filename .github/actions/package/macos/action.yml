@@ -102,10 +102,13 @@ runs:
       run: |
         cd ${{ env.INSTALL_DIR }}
 
-        mkdir -p src
-        cp -R "CentralisedLauncher.app" src/
-
-        ln -s /Applications src/
+        mkdir -p src pkg-payload
+        ditto CentralisedLauncher.app pkg-payload/CentralisedLauncher.app
+        pkgbuild --analyze --root pkg-payload pkg-components.plist
+        /usr/libexec/PlistBuddy -c 'Set :0:BundleIsRelocatable false' pkg-components.plist
+        pkgbuild --root pkg-payload --component-plist pkg-components.plist \
+            --install-location /Applications --identifier io.github.unitduck.CentralisedLauncher.installer LauncherComponent.pkg
+        productbuild --distribution ../program_info/macos_install.xml --package-path . src/CentralisedLauncher.pkg
 
         hdiutil create \
             -volname "PineconeMC ${{ inputs.version }}" \

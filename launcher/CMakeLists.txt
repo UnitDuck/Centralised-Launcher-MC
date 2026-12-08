@@ -327,6 +327,19 @@ set(MINECRAFT_SOURCES
     minecraft/Library.h
     minecraft/MojangDownloadInfo.h
     minecraft/VanillaInstanceCreationTask.cpp
+    minecraft/LocalPackImportTask.cpp
+    minecraft/LocalPackImportTask.h
+    minecraft/ManagedPackBundle.cpp
+    minecraft/PackCredentials.cpp
+    minecraft/PackReleaseCrypto.cpp
+    minecraft/PackReleaseCrypto.h
+    minecraft/ManagedPackGitHub.cpp
+    minecraft/PackPublisher.h
+    minecraft/PackSubscription.h
+    minecraft/PackUpdate.cpp
+    minecraft/PackUpdate.h
+    minecraft/PackCredentials.h
+    minecraft/ManagedPackBundle.h
     minecraft/VanillaInstanceCreationTask.h
     minecraft/VersionFile.cpp
     minecraft/VersionFile.h
@@ -810,8 +823,6 @@ SET(LAUNCHER_SOURCES
     # Application base
     Application.h
     Application.cpp
-    DataMigrationTask.h
-    DataMigrationTask.cpp
     ApplicationMessage.h
     ApplicationMessage.cpp
     SysInfo.h
@@ -926,6 +937,8 @@ SET(LAUNCHER_SOURCES
     ui/pages/instance/VersionPage.h
     ui/pages/instance/ManagedPackPage.cpp
     ui/pages/instance/ManagedPackPage.h
+    ui/pages/instance/PackExportPreviewPage.cpp
+    ui/pages/instance/PackExportPreviewPage.h
     ui/pages/instance/DataPackPage.h
     ui/pages/instance/DataPackPage.cpp
     ui/pages/instance/TexturePackPage.h
@@ -1051,6 +1064,8 @@ SET(LAUNCHER_SOURCES
     ui/pages/modplatform/technic/TechnicPage.h
 
     ui/pages/modplatform/ImportPage.cpp
+    ui/pages/modplatform/SubscribePage.cpp
+    ui/pages/modplatform/SubscribePage.h
     ui/pages/modplatform/ImportPage.h
 
     ui/pages/modplatform/OptionalModDialog.cpp
@@ -1301,6 +1316,7 @@ if (NOT Apple)
 endif()
 
 qt_add_resources(LAUNCHER_RESOURCES
+    translations/centralised_translations.qrc
     resources/backgrounds/backgrounds.qrc
     resources/multimc/multimc.qrc
     resources/pe_dark/pe_dark.qrc
@@ -1398,6 +1414,7 @@ target_link_libraries(Launcher_logic
 )
 target_link_libraries(Launcher_logic
     cmark::cmark
+    OpenSSL::Crypto
     LocalPeer
     Launcher_rainbow
 )
@@ -1422,12 +1439,18 @@ if(APPLE)
         "-framework Carbon"
         "-framework Foundation"
         "-framework ApplicationServices"
+        "-framework Security"
     )
     if(Launcher_ENABLE_UPDATER)
         target_link_libraries(Launcher_logic ${SPARKLE_FRAMEWORK})
     endif()
 endif()
 
+if(WIN32)
+    target_link_libraries(Launcher_logic advapi32)
+    set_property(SOURCE ${LAUNCHER_RCS} APPEND PROPERTY OBJECT_DEPENDS
+                 "${CMAKE_BINARY_DIR}/${Launcher_Branding_ICO}")
+endif()
 add_executable(${Launcher_Name} MACOSX_BUNDLE WIN32 main.cpp ${LAUNCHER_RCS})
 
 if(${Launcher_USE_PCH})

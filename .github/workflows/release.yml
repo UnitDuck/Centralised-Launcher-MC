@@ -55,39 +55,39 @@ jobs:
 
           tar --exclude='.git' -czf PineconeMC-${{ env.VERSION }}.tar.gz PineconeMC-${{ env.VERSION }}
 
-          for d in PineconeMC-Windows-MSVC*; do
+          for d in CentralisedMC-Windows-MSVC*; do
             cd "${d}" || continue
             LEGACY="$(echo -n ${d} | grep -o Legacy || true)"
             ARM64="$(echo -n ${d} | grep -o arm64 || true)"
             INST="$(echo -n ${d} | grep -o Setup || true)"
             PORT="$(echo -n ${d} | grep -o Portable || true)"
-            NAME="PineconeMC-Windows-MSVC"
+            NAME="CentralisedMC-Windows-MSVC"
             test -z "${LEGACY}" || NAME="${NAME}-Legacy"
             test -z "${ARM64}" || NAME="${NAME}-arm64"
             test -z "${PORT}" || NAME="${NAME}-Portable"
-            test -z "${INST}" || mv PineconeMC-*.exe ../${NAME}-Setup-${{ env.VERSION }}.exe
+            test -z "${INST}" || mv CentralisedMC-Setup.exe ../${NAME}-Setup-${{ env.VERSION }}.exe
             test -n "${INST}" || zip -r -9 "../${NAME}-${{ env.VERSION }}.zip" *
             cd ..
           done
 
-          for d in PineconeMC-Windows-MinGW-w64*; do
+          for d in CentralisedMC-Windows-MinGW-w64*; do
             cd "${d}" || continue
             INST="$(echo -n ${d} | grep -o Setup || true)"
             PORT="$(echo -n ${d} | grep -o Portable || true)"
-            NAME="PineconeMC-Windows-MinGW-w64"
+            NAME="CentralisedMC-Windows-MinGW-w64"
             test -z "${PORT}" || NAME="${NAME}-Portable"
-            test -z "${INST}" || mv PineconeMC-*.exe ../${NAME}-Setup-${{ env.VERSION }}.exe
+            test -z "${INST}" || mv CentralisedMC-Setup.exe ../${NAME}-Setup-${{ env.VERSION }}.exe
             test -n "${INST}" || zip -r -9 "../${NAME}-${{ env.VERSION }}.zip" *
             cd ..
           done
 
-          for d in PineconeMC-Windows-MinGW-arm64*; do
+          for d in CentralisedMC-Windows-MinGW-arm64*; do
             cd "${d}" || continue
             INST="$(echo -n ${d} | grep -o Setup || true)"
             PORT="$(echo -n ${d} | grep -o Portable || true)"
-            NAME="PineconeMC-Windows-MinGW-arm64"
+            NAME="CentralisedMC-Windows-MinGW-arm64"
             test -z "${PORT}" || NAME="${NAME}-Portable"
-            test -z "${INST}" || mv PineconeMC-*.exe ../${NAME}-Setup-${{ env.VERSION }}.exe
+            test -z "${INST}" || mv CentralisedMC-Setup.exe ../${NAME}-Setup-${{ env.VERSION }}.exe
             test -n "${INST}" || zip -r -9 "../${NAME}-${{ env.VERSION }}.zip" *
             cd ..
           done
@@ -109,18 +109,18 @@ jobs:
             PineconeMC-Linux-aarch64.AppImage.zsync
             PineconeMC-Linux-Qt6-Portable-${{ env.VERSION }}.tar.gz
             PineconeMC-Linux-aarch64-Qt6-Portable-${{ env.VERSION }}.tar.gz
-            PineconeMC-Windows-MinGW-w64-${{ env.VERSION }}.zip
-            PineconeMC-Windows-MinGW-w64-Portable-${{ env.VERSION }}.zip
-            PineconeMC-Windows-MinGW-w64-Setup-${{ env.VERSION }}.exe
-            PineconeMC-Windows-MinGW-arm64-${{ env.VERSION }}.zip
-            PineconeMC-Windows-MinGW-arm64-Portable-${{ env.VERSION }}.zip
-            PineconeMC-Windows-MinGW-arm64-Setup-${{ env.VERSION }}.exe
-            PineconeMC-Windows-MSVC-arm64-${{ env.VERSION }}.zip
-            PineconeMC-Windows-MSVC-arm64-Portable-${{ env.VERSION }}.zip
-            PineconeMC-Windows-MSVC-arm64-Setup-${{ env.VERSION }}.exe
-            PineconeMC-Windows-MSVC-${{ env.VERSION }}.zip
-            PineconeMC-Windows-MSVC-Portable-${{ env.VERSION }}.zip
-            PineconeMC-Windows-MSVC-Setup-${{ env.VERSION }}.exe
+            CentralisedMC-Windows-MinGW-w64-${{ env.VERSION }}.zip
+            CentralisedMC-Windows-MinGW-w64-Portable-${{ env.VERSION }}.zip
+            CentralisedMC-Windows-MinGW-w64-Setup-${{ env.VERSION }}.exe
+            CentralisedMC-Windows-MinGW-arm64-${{ env.VERSION }}.zip
+            CentralisedMC-Windows-MinGW-arm64-Portable-${{ env.VERSION }}.zip
+            CentralisedMC-Windows-MinGW-arm64-Setup-${{ env.VERSION }}.exe
+            CentralisedMC-Windows-MSVC-arm64-${{ env.VERSION }}.zip
+            CentralisedMC-Windows-MSVC-arm64-Portable-${{ env.VERSION }}.zip
+            CentralisedMC-Windows-MSVC-arm64-Setup-${{ env.VERSION }}.exe
+            CentralisedMC-Windows-MSVC-${{ env.VERSION }}.zip
+            CentralisedMC-Windows-MSVC-Portable-${{ env.VERSION }}.zip
+            CentralisedMC-Windows-MSVC-Setup-${{ env.VERSION }}.exe
             PineconeMC-macOS-${{ env.VERSION }}.zip
             PineconeMC-macOS-${{ env.VERSION }}.dmg
             PineconeMC-${{ env.VERSION }}.tar.gz

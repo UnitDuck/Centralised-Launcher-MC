@@ -1,4 +1,4 @@
-# Centralised Launcher for Minecraft
+# CentralisedMC
 
 Design recorded on 26 November 2026. This document captures the first-release requirements, the proposed implementation, and the checks that will decide whether the launcher is ready for the friend group.
 
@@ -17,14 +17,16 @@ Install the launcher inside the current user's home or profile directory by defa
 
 | Platform | Default app location | Default data location |
 | --- | --- | --- |
-| Windows | `%LOCALAPPDATA%\Programs\CentralisedLauncher` | `%LOCALAPPDATA%\CentralisedLauncher` |
+| Windows | `%LOCALAPPDATA%\Programs\CentralisedMC` | `%LOCALAPPDATA%\CentralisedLauncher` |
 | macOS | `~/Applications/CentralisedLauncher.app` | `~/Library/Application Support/CentralisedLauncher` |
 
 Use the dedicated data location for settings, instances and their game directories, downloads and caches, launcher-managed Java runtimes, logs, and backups. The app identifier is `io.github.unitduck.CentralisedLauncher`. Use that same identifier for the credential-store service when implementing pack publishing and subscriptions. First launch, upgrades, and uninstall must leave existing Minecraft and launcher directories alone. Verify this with an existing installation on both platforms. The macOS setup should create `~/Applications` if it does not exist.
 
+On macOS, open `CentralisedLauncher.pkg` from the disk image. The package targets the current user's home directory. On Windows, the installer places the Visual C++ runtime DLLs alongside the app and adds **CentralisedMC** to the current user's Start menu so it can be found with **Windows+Q**. If an earlier Windows baseline already has a `centralisedlauncher.cfg` in `%APPDATA%\CentralisedLauncher`, the launcher continues using that profile until a local data folder exists. Portable installs and explicit data-directory overrides remain available.
+
 ## Player experience
 
-1. Open the launcher and select **Subscribe to instance**. Paste the code and see the pack name, publisher fingerprint, and server details from the verified manifest. Confirm once that you trust this publisher to supply mods which run on your computer. A friend can confirm the fingerprint with the admin if they got the code somewhere unexpected.
+1. Open **Add Instance → Subscribe to instance**, paste the code, and click **Check invite**. Review the pack name, publisher fingerprint, and server details from the verified release. Confirm that you trust this publisher to supply mods which run on your computer, then click **OK** to install. A friend can confirm the fingerprint with the admin if they got the code somewhere unexpected.
 2. Choose **Use a username**, **Sign in with Microsoft**, or **Sign in with Ely.by**. The username-only flow creates a local offline profile with no Microsoft or Ely.by sign-in in the launcher. Keep the chosen profile for later launches. The launcher should explain before launch when the chosen profile is incompatible with the advertised server setup.
 3. On the first **Play**, show progress for installing Minecraft, Java if needed, the loader, mods, and configs. Start Minecraft once the install is ready. Add the group's server to the Multiplayer list so joining requires no address entry.
 4. On later presses of **Play**, check for a published update. Install and verify it before starting the game. With no update, launch the installed version. If the check or update fails and a playable copy exists, show **Retry** and **Play installed version**, with a warning that the server may now expect a different version. On a failed first install, offer **Retry**.
@@ -39,6 +41,16 @@ Pasting the same valid invitation again should select the existing subscription.
 3. Preview what will be shared before publishing. Show added, changed, and removed managed files, version and RAM changes, the server details, asset size, and any file that cannot be downloaded or shared. Let the admin review config contents for tokens, machine-specific values, and personal data.
 4. Test the draft with the server. Publish with a short changelog, then copy the invite code. Later updates use the same code. Local edits remain private until the admin clicks **Publish update** and the upload is fully committed.
 5. In **Pack history**, see the current release and the latest confirmed working backup. Use **Open backup instance** to recreate a separate local test instance from that snapshot. Use **Restore backup for everyone** to publish its contents again. After testing a published build against the server, the admin can mark it **Working**. Keep that release eligible as a fallback across subsequent unconfirmed releases.
+
+Open **Edit → Export Preview** to inspect a draft. Choose the config files and server, set the recommended RAM, and click **Refresh Preview**. **Compare with Manifest** accepts a local v1 manifest from a previous release. The preview recognizes pinned Modrinth downloads and, for shader, resource, and legacy texture ZIPs, direct CurseForge downloads by matching the installed bytes against local download metadata. Players choose which visual packs to enable in Minecraft.
+
+On Windows or macOS, save a repository token under **Publishing Credentials**, then open **Publish update** from a valid preview. The first publish creates a pack identity. To reconnect a recovered publisher on a new instance, restore its keys in **Publishing Credentials** and enter the existing pack ID and generation in **Publish update**. The launcher verifies the existing release and its encrypted asset before publishing a higher revision. Choose **Copy invite** after the launcher confirms that the update is current.
+
+To replace a leaked invite, select **Replace the invite for future updates** in **Publish update** and share the new code. A player who already subscribed can paste it in **Subscribe to instance** and choose **Reconnect existing instance**. Reconnecting saves the new read key and verified revision while retaining the installed revision and player settings.
+
+**Save Local Snapshot** writes a verified, unencrypted `.clpack` for local testing. Select a previous manifest first to carry forward its pack ID and key generation and increment the revision. For a new pack, the launcher generates the ID when saving. Keep the snapshot local if it contains private configurations or server details.
+
+For local testing, import a `.clpack` and use **Edit → Export Preview → Create Updated Copy** to try a higher revision with the same Minecraft and Fabric versions. The copy retains personal files and holds overwritten or removed local configs under `config-backups/revision-<previous revision>`. For an instance imported before inventory tracking was added, reimport its original bundle to create a tracked instance. Local imports remain editable and can launch with added mods. Subscribed instances prompt before launching with extra mods. In **Edit → Settings → Java**, enabling the memory override keeps that player's allocation across local revisions. The default uses the pack recommendation within the machine's limit.
 
 ## What the pack controls
 
@@ -57,13 +69,23 @@ Publish pack metadata, approved mods, and selected configs. Fetch Minecraft and 
 
 ## Login and the Minecraft server
 
+The [smoke test pack](tests/testdata/centralised-smoke/modrinth.index.json) pins Minecraft Java `26.3`, Fabric Loader `0.20.1`, and Fabric API `0.166.2+26.3` for Java 25. Fabric API is the sole mod in the fixture. As of 27 November 2026, Minecraft `26.4` had reached pre-release and Fabric API `0.167.0+26.3` was marked beta on Modrinth. [Minecraft Java 26.3](https://www.minecraft.net/en-us/article/minecraft-java-edition-26-3) · [Fabric server launcher](https://fabricmc.net/use/?page=server) · [Pinned Fabric API file](https://modrinth.com/mod/fabric-api/version/Zns5SSRA)
+
+The local test server uses `127.0.0.1:25566` so it only accepts connections from this computer. The importable pack is `build/test-pack/centralised-smoke.mrpack`. To recreate it, zip `modrinth.index.json` at the archive root and use the `.mrpack` extension. The server is in `build/test-server`, with [Fabric's pinned server launcher](https://meta.fabricmc.net/v2/versions/loader/26.3/0.20.1/1.1.2/server/jar), the listed mod file in `mods/`, and the [test server settings](tests/testdata/centralised-smoke/server.properties). After the server operator accepts the Minecraft EULA, use Java from the server directory's `java/` folder and pass `-Xmx2G -jar fabric-server-launch.jar nogui` from the server directory. The multiplayer test with friends requires the group's private endpoint.
+
 The pack invite grants access to pack updates. Access to the game server is decided separately by its operator. Username-only play depends on upstream offline profiles and a server configured to accept them. A standard Microsoft-authenticated server requires a valid Microsoft session. Ely.by multiplayer requires a compatible server setup. Confirm in a real join test which paths work with the group's chosen configuration. Optional account sign-in alone does not authenticate a player to a username-only server.
+
+For a username-only managed instance, **Play** must select the explicit offline launch mode. In the pinned upstream code, a normal launch with only an offline profile and no account that owns Minecraft selects demo mode. Use **Launch Offline** for manual baseline tests.
 
 For username-only multiplayer, use a trusted private network with server access limited to the people in the group. A username and a Minecraft whitelist alone cannot prove who is connecting. Plan to keep the same username and authentication mode throughout the phase. Switching identity mode can give the same player a different server UUID and can affect inventory, permissions, and progress. Test this before changing how an existing server authenticates players. Game installations should come from authorized sources and be used with authorized copies. [PineconeMC offline profile and account support](https://elyprismlauncher.github.io/) · [Minecraft EULA](https://www.minecraft.net/en-us/eula)
 
 If the account holder also operates the server, those still are two jobs. Publishing a pack does not deploy to the server or back up its world. Coordinate client releases with server changes, and keep a server-side world and configuration backup before game or mod upgrades where compatibility may change.
 
 ## Proposed $0 hosting and invite design
+
+The group’s distribution repository is [`UnitDuck/CentralisedMC-Packs`](https://github.com/UnitDuck/CentralisedMC-Packs). It is public and uses `main` as its default branch. The publishing admin creates a fine-grained token for the `UnitDuck` resource owner, selects only `CentralisedMC-Packs`, and grants repository **Contents → Read and write**. This covers repository contents and releases. Enter the token locally when the launcher’s credential-store integration is available. [Fine-grained tokens](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens) · [GitHub API permissions](https://docs.github.com/en/rest/authentication/permissions-required-for-fine-grained-personal-access-tokens)
+
+For recovery, retain the pack ID, repository locator, signing seed, current read key and its generation in a private encrypted backup separate from the repository. After restoring, derive the public key and compare it with the publisher identity in an existing invite. Verify the signed current record and decrypt its asset before attempting a publish. Generate a replacement GitHub token if needed.
 
 Use a dedicated public GitHub repository under the admin's control with a default branch and no backend service. The launcher retrieves a small current-release record from the repo and downloads the versioned encrypted pack asset from GitHub Releases. Use explicit release asset IDs or versioned paths. The newest item in GitHub's release listing is not the publication signal. GitHub currently documents a size limit of under 2 GiB per release asset. Keep the pack small with pinned upstream downloads and observe GitHub's rate limits for anonymous reads. [About GitHub Releases](https://docs.github.com/en/repositories/releasing-projects-on-github/about-releases) · [Release assets API](https://docs.github.com/en/rest/releases/assets) · [GitHub REST rate limits](https://docs.github.com/en/rest/using-the-rest-api/rate-limits-for-the-rest-api)
 
@@ -77,6 +99,8 @@ Use a dedicated public GitHub repository under the admin's control with a defaul
 
 ### Release records
 
+The [managed pack format](PACK_FORMAT.md) defines the version 1 fields, encoding, signature, encryption envelope, and fixture.
+
 - **Invite record** identifies the source, pack, and trust keys. A validated pack ID and normalized GitHub repository locator determine where the client reads from. Do not treat pasted codes as arbitrary URLs.
 - **Current-release record** contains the schema version, pack ID, key generation, monotonically increasing publication revision, and encrypted asset locator, size and SHA-256, plus the publisher signature. Include a timestamp for display or diagnostics. Order by revision rather than by a client's clock.
 - **Encrypted pack** contains a manifest and the approved bundled files. The manifest repeats the pack ID and publication revision and records the pack name, changelog, exact game and loader versions, RAM recommendation, preferred server entry and login mode, and the full desired inventory. Each managed file has a relative path, size, SHA-256, and either a bundled entry or a pinned upstream download. A restore can record which earlier revision supplied its contents.
@@ -88,6 +112,8 @@ Use a dedicated public GitHub repository under the admin's control with a defaul
 2. Upload under a unique release and asset name, verify the uploaded asset, then update the current-release record as the final step. Use the file SHA read at the start of the publication when replacing that GitHub record. The first publish creates the record only if it is still absent. On a conflict, stop, reload it, and let the admin retry.
 3. If the pointer update times out, reread it before retrying. An upload that never became current must not affect installs. An unused asset can be cleaned up later after confirming it is not referenced by a current, backup, or staged release. Keep published assets referenced by retained records intact. Use clear success and failure states in the launcher.
 
+The publisher verifies the asset ID, size, and SHA-256 against the GitHub asset metadata. After an ambiguous upload, it checks the release for that asset before retrying with a fresh opaque filename. The instance's `publisher.json` stores the repository, pack ID, generation, and last confirmed revision and payload digest. The token and both secret keys stay in the system credential store. [Release assets API](https://docs.github.com/en/rest/releases/assets) · [Repository Contents API](https://docs.github.com/en/rest/repos/contents#create-or-update-file-contents)
+
 ### Check, install, and recover
 
 1. Check synchronously at **Play**, with a bounded network timeout. Use conditional requests where supported and honor any rate-limit backoff. Show which revision is installed and whether the check succeeded. During an outage or stale response, the player can explicitly launch a known usable local copy. A later **Retry** or **Play** checks again.
@@ -96,7 +122,15 @@ Use a dedicated public GitHub repository under the admin's control with a defaul
 4. Retain recoverable copies of files the update changes. Use a transaction journal and filesystem renames where supported so an interruption can finish the commit or restore the previous usable state. Commit the new managed inventory and installed revision only after the matching files are in place. Recover incomplete transactions on the next launch. Recheck managed-file drift before launching and offer repair if required.
 5. Start Minecraft using the chosen profile and effective RAM. Report game launch failures separately from download or install errors. When a previous usable managed snapshot is available after a broken launch, offer to use it without changing the subscription or overwriting personal files. The next normal **Play** checks the published revision again. Launching a previous version may require restoring a separately backed-up world if the player has already opened an incompatible save.
 
+Interrupted commits resume on the next **Play** from the journal inside `.pack-update`. Keep that folder until recovery finishes. The launcher writes the installed revision last. Previous managed files are retained under `pack-backups` and edited local configs under `config-backups`. Both use the incoming revision in their directory names.
+
+If an update fails, **Retry** checks again. **Play installed version** is available when the local inventory and installed mods pass validation and no transaction is pending. After a Minecraft launch failure, the launcher can offer to restore a previous managed snapshot created by an update. This preserves the verified release, keeps personal worlds and server entries, and makes the next normal **Play** check again. Right-click a subscribed instance and choose **Unsubscribe…** to keep it as an editable local instance or move it to the launcher trash.
+
 ## Backup and rollback
+
+In **Edit → Export Preview → Pack history**, select **Mark working** after testing the current revision. CentralisedMC verifies the signed GitHub record, checks and decrypts its asset, then saves the signed record and an encrypted copy under the admin instance's `pack-history` directory. Keep the original generation's read key in the system credential store or in the private recovery backup. A later publish leaves the confirmed working selection in place.
+
+**Open backup instance** installs that snapshot into a separate editable instance. It fetches pinned downloads through the normal importer. **Restore backup for everyone** reuses the saved bundled files and pinned references, records the original revision in `restoredFrom`, and publishes a higher revision under the active key. Use **Mark working** again if you want to confirm the newly published revision.
 
 - Keep an exact snapshot of the latest confirmed working pack, including its manifest, approved bundled content, pinned references, and recommended settings. Keep the snapshot locally in the admin's pack history and keep the corresponding encrypted assets on GitHub. A backup shields the pack state itself. Test that pinned third-party downloads are still available, and retain lawful local copies of permitted dependencies if needed for recovery.
 - **Open backup instance** makes a new local instance so the admin can check the last working setup without touching the current draft. **Restore backup for everyone** republishes the backed-up content as a new, higher revision under the active key. Existing invitations continue to work unless the key was rotated. Clients apply the rollback at their next update check, including those that skipped the broken release. A broken publish must not erase the backup.

@@ -56,8 +56,12 @@ jobs:
         if: runner.os == 'Windows'
         shell: pwsh
         run: |
-          if (-not (Test-Path install/centralisedlauncher.exe -PathType Leaf)) {
+          $launcher = Get-Item install/centralisedlauncher.exe -ErrorAction SilentlyContinue
+          if (-not $launcher) {
             throw 'Missing the Windows launcher executable.'
+          }
+          if ($launcher.VersionInfo.ProductName -ne 'CentralisedMC') {
+            throw 'The Windows launcher must identify itself as CentralisedMC.'
           }
       - name: Verify macOS bundle
         if: runner.os == 'macOS'

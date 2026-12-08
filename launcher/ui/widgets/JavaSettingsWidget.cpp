@@ -43,6 +43,7 @@
 #include "BuildConfig.h"
 #include "FileSystem.h"
 #include "HardwareInfo.h"
+#include "minecraft/ManagedPackBundle.h"
 #include "JavaCommon.h"
 #include "SysInfo.h"
 #include "java/JavaInstallList.h"
@@ -152,6 +153,17 @@ void JavaSettingsWidget::loadSettings()
     m_ui->memoryGroupBox->setChecked(m_instance == nullptr || settings->get("OverrideMemory").toBool());
     int min = settings->get("MinMemAlloc").toInt();
     int max = settings->get("MaxMemAlloc").toInt();
+    if (m_instance) {
+        const auto ram = ManagedPack::effectiveRam(m_instance);
+        min = ram.first;
+        max = ram.second;
+        const auto recommended = ManagedPack::readLocalState(m_instance->instanceRoot()).value("maxRamMiB").toInteger();
+        if (recommended > 0) {
+            m_ui->memoryGroupBox->setTitle(tr("Memory · Pack recommends %1 MiB").arg(recommended));
+            if (!settings->get("OverrideMemory").toBool() && recommended != max)
+                m_ui->memoryGroupBox->setTitle(tr("Memory · Pack recommends %1 MiB, adjusted to %2 MiB").arg(recommended).arg(max));
+        }
+    }
     if (min < max) {
         m_ui->minMemSpinBox->setValue(min);
         m_ui->maxMemSpinBox->setValue(max);

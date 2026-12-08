@@ -37,6 +37,8 @@
 #pragma once
 
 #include <QMainWindow>
+#include <QList>
+#include <QPair>
 #include <QString>
 
 #include "BaseInstance.h"
@@ -58,6 +60,11 @@ class ServersPage : public QMainWindow, public BasePage {
    public:
     explicit ServersPage(BaseInstance* inst, QWidget* parent = 0);
     virtual ~ServersPage();
+
+    static QList<QPair<QString, QString>> savedServerEntries(const QString& path);
+    static bool seedServerEntry(const QString& path, const QString& name, const QString& address);
+    static bool updateSeededServer(const QString& path, const QPair<QString, QString>& previous, const QPair<QString, QString>& next,
+                                   bool& updated);
 
     void openedImpl() override;
     void closedImpl() override;

@@ -324,9 +324,14 @@ PackProfile::Result PackProfile::load()
 
 PackProfile::Result PackProfile::reload(Net::Mode netmode)
 {
+    return reload(netmode, false);
+}
+
+PackProfile::Result PackProfile::reload(Net::Mode netmode, bool replacedOnDisk)
+{
     // Do not reload when the update/resolve task is running. It is in control.
     if (d->m_updateTask) {
-        if (d->m_updateTask->netMode() == netmode) {
+        if (!replacedOnDisk && d->m_updateTask->netMode() == netmode) {
             return Result::Success();
         }
 
@@ -337,8 +342,13 @@ PackProfile::Result PackProfile::reload(Net::Mode netmode)
         d->m_updateTask.reset();
     }
 
-    // flush any scheduled saves to not lose state
-    saveNow();
+    if (replacedOnDisk) {
+        // The managed update already committed a replacement of the flushed profile.
+        d->m_saveTimer.stop();
+        d->dirty = false;
+    } else {
+        saveNow();
+    }
 
     // FIXME: differentiate when a reapply is required by propagating state from components
     invalidateLaunchProfile();

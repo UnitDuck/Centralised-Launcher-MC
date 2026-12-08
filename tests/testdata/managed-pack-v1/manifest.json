@@ -1,0 +1,35 @@
+{
+  "v": 1,
+  "packId": "00112233445566778899aabbccddeeff",
+  "generation": 1,
+  "revision": 1,
+  "name": "Managed Pack Smoke Test",
+  "changelog": "Initial fixture.",
+  "minecraft": "26.3",
+  "fabricLoader": "0.20.1",
+  "maxRamMiB": 2048,
+  "server": {
+    "name": "Local Fabric",
+    "address": "127.0.0.1:25566",
+    "loginMode": "username"
+  },
+  "files": [
+    {
+      "path": "config/managed-smoke.properties",
+      "size": 13,
+      "sha256": "4f0d571ed3f2c25fb1151b1b6e0f668d317f8c3a0370ea48e9ec4fbce99c7719",
+      "source": {
+        "kind": "bundle"
+      }
+    },
+    {
+      "path": "mods/fabric-api-0.166.2+26.3.jar",
+      "size": 1797523,
+      "sha256": "e8acacc7836f39237c83c2a664b039647ee36f93822797acc40cda44666002ea",
+      "source": {
+        "kind": "download",
+        "url": "https://cdn.modrinth.com/data/P7dR8mSH/versions/Zns5SSRA/fabric-api-0.166.2%2B26.3.jar"
+      }
+    }
+  ]
+}

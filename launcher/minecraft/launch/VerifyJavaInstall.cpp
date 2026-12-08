@@ -42,6 +42,7 @@
 #include "java/JavaInstallList.h"
 #include "java/JavaVersion.h"
 #include "minecraft/MinecraftInstance.h"
+#include "minecraft/ManagedPackBundle.h"
 #include "minecraft/PackProfile.h"
 
 void VerifyJavaInstall::executeTask()
@@ -52,7 +53,7 @@ void VerifyJavaInstall::executeTask()
     auto storedVersion = settings->get("JavaVersion").toString();
     auto ignoreCompatibility = settings->get("IgnoreJavaCompatibility").toBool();
     auto javaArchitecture = settings->get("JavaArchitecture").toString();
-    auto maxMemAlloc = settings->get("MaxMemAlloc").toInt();
+    auto maxMemAlloc = ManagedPack::effectiveRam(instance).second;
 
     if (javaArchitecture == "32" && maxMemAlloc > 2048) {
         emit logLine(tr("Max memory allocation exceeds the supported value.\n"

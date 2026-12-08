@@ -59,6 +59,7 @@
 
 #include "ui/pages/modplatform/CustomPage.h"
 #include "ui/pages/modplatform/ImportPage.h"
+#include "ui/pages/modplatform/SubscribePage.h"
 #include "ui/pages/modplatform/atlauncher/AtlPage.h"
 #include "ui/pages/modplatform/flame/FlamePage.h"
 #include "ui/pages/modplatform/ftb/FtbPage.h"
@@ -70,12 +71,13 @@
 NewInstanceDialog::NewInstanceDialog(const QString& initialGroup,
                                      const QString& url,
                                      const QMap<QString, QString>& extra_info,
-                                     QWidget* parent)
+                                     QWidget* parent,
+                                     bool joinWithInvite)
     : QDialog(parent), ui(new Ui::NewInstanceDialog)
 {
     ui->setupUi(this);
 
-    setWindowIcon(QIcon::fromTheme("new"));
+    setWindowIcon(APPLICATION->logo());
 
     InstIconKey = "default";
     ui->iconButton->setIcon(APPLICATION->icons()->getIcon(InstIconKey));
@@ -95,23 +97,26 @@ NewInstanceDialog::NewInstanceDialog(const QString& initialGroup,
     // move this below.
     m_buttons = new QDialogButtonBox(QDialogButtonBox::Help | QDialogButtonBox::Ok | QDialogButtonBox::Cancel);
 
-    m_container = new PageContainer(this, {}, this);
+    const QMap<QString, QString> sections{
+        { "vanilla", QCoreApplication::translate("CustomPage", "Custom") },
+        { "subscribe", QStringLiteral("Shanyraq") },
+        { "loaders", tr("Other options") },
+    };
+    const auto initialPage = !url.isEmpty() ? QStringLiteral("import")
+                                            : joinWithInvite ? QStringLiteral("subscribe") : QStringLiteral("vanilla");
+    m_container = new PageContainer(this, initialPage, this, sections);
     m_container->useSidebarStyle(false);
     m_container->setSizePolicy(QSizePolicy::Policy::Preferred, QSizePolicy::Policy::Expanding);
     m_container->layout()->setContentsMargins(0, 0, 0, 0);
     ui->verticalLayout->insertWidget(2, m_container);
 
     m_container->addButtons(m_buttons);
-    connect(m_container, &PageContainer::selectedPageChanged, this, [this](BasePage* previous, BasePage* selected) {
-        m_buttons->button(QDialogButtonBox::Ok)->setEnabled(creationTask && !instName().isEmpty());
-    });
 
     // Bonk Qt over its stupid head and make sure it understands which button is the default one...
     // See: https://stackoverflow.com/questions/24556831/qbuttonbox-set-default-button
     auto OkButton = m_buttons->button(QDialogButtonBox::Ok);
     OkButton->setDefault(true);
     OkButton->setAutoDefault(true);
-    OkButton->setText(tr("OK"));
     connect(OkButton, &QPushButton::clicked, this, &NewInstanceDialog::accept);
 
     auto CancelButton = m_buttons->button(QDialogButtonBox::Cancel);
@@ -127,12 +132,11 @@ NewInstanceDialog::NewInstanceDialog(const QString& initialGroup,
     connect(HelpButton, &QPushButton::clicked, m_container, &PageContainer::help);
 
     if (!url.isEmpty()) {
-        QUrl actualUrl(url);
-        m_container->selectPage("import");
         importPage->setUrl(url);
         importPage->setExtraInfo(extra_info);
     }
 
+    updateInstanceFields(m_container->selectedPage());
     updateDialogState();
 
     if (APPLICATION->settings()->get("NewInstanceGeometry").isValid()) {
@@ -158,6 +162,9 @@ void NewInstanceDialog::reject()
 
 void NewInstanceDialog::accept()
 {
+    if (!m_buttons->button(QDialogButtonBox::Ok)->isEnabled())
+        return;
+
     APPLICATION->settings()->set("NewInstanceGeometry", QString::fromUtf8(saveGeometry().toBase64()));
     importIconNow();
 
@@ -173,7 +180,11 @@ QList<BasePage*> NewInstanceDialog::getPages()
 
     importPage = new ImportPage(this);
 
-    pages.append(new CustomPage(this));
+    pages.append(new CustomPage(this, CustomPage::Mode::Vanilla));
+#if defined(Q_OS_WIN) || defined(Q_OS_MACOS)
+    pages.append(new SubscribePage(this));
+#endif
+    pages.append(new CustomPage(this, CustomPage::Mode::ModLoader));
     pages.append(importPage);
     pages.append(new AtlPage(this));
     if (APPLICATION->capabilities() & Application::SupportsFlame)
@@ -205,7 +216,7 @@ void NewInstanceDialog::setSuggestedPack(const QString& name, InstanceTask* task
     importVersion.clear();
 
     if (!task) {
-        ui->iconButton->setIcon(APPLICATION->icons()->getIcon(InstIconKey));
+        ui->iconButton->setIcon(APPLICATION->icons()->getIcon(displayedIconKey()));
         importIcon = false;
     }
 
@@ -263,6 +274,26 @@ InstanceTask* NewInstanceDialog::extractTask()
     return extracted;
 }
 
+void NewInstanceDialog::setInviteVerified(bool verified)
+{
+    m_inviteVerified = verified;
+    if (m_container) {
+        updateInstanceFields(m_container->selectedPage());
+        ui->iconButton->setIcon(APPLICATION->icons()->getIcon(displayedIconKey()));
+    }
+}
+
+void NewInstanceDialog::updateInstanceFields(const BasePage* page)
+{
+    const bool subscribing = page && page->id() == QLatin1String("subscribe");
+    const QList<QWidget*> fields{ui->nameLabel, ui->instNameTextBox, ui->groupLabel, ui->groupBox, ui->iconButton, ui->line};
+    for (auto* field : fields)
+        field->setVisible(!subscribing || m_inviteVerified);
+
+    ui->groupBox->setToolTip(subscribing ? tr("This group is used if you later unsubscribe and keep the instance.") : QString());
+    m_buttons->button(QDialogButtonBox::Ok)->setText(subscribing ? tr("Install pack") : tr("OK"));
+}
+
 void NewInstanceDialog::updateDialogState()
 {
     auto allowOK = creationTask && !instName().isEmpty();
@@ -294,13 +325,21 @@ QString NewInstanceDialog::iconKey() const
     return InstIconKey;
 }
 
+QString NewInstanceDialog::displayedIconKey() const
+{
+    if (m_inviteVerified && InstIconKey == "default")
+        return QString::fromLatin1(BaseInstance::SubscriptionIconKey);
+    return InstIconKey;
+}
+
 void NewInstanceDialog::on_iconButton_clicked()
 {
     importIconNow();  // so the user can switch back
     IconPickerDialog dlg(this);
-    dlg.execWithSelection(InstIconKey);
+    const auto key = displayedIconKey();
+    dlg.execWithSelection(key);
 
-    if (dlg.result() == QDialog::Accepted) {
+    if (dlg.result() == QDialog::Accepted && dlg.selectedIconKey != key) {
         InstIconKey = dlg.selectedIconKey;
         ui->iconButton->setIcon(APPLICATION->icons()->getIcon(InstIconKey));
         importIcon = false;
@@ -324,6 +363,10 @@ void NewInstanceDialog::importIconNow()
 
 void NewInstanceDialog::selectedPageChanged(BasePage* previous, BasePage* selected)
 {
+    if (m_inviteVerified && previous && previous->id() == QLatin1String("subscribe")) {
+        m_inviteVerified = false;
+        ui->iconButton->setIcon(APPLICATION->icons()->getIcon(InstIconKey));
+    }
     auto prevPage = dynamic_cast<ModpackProviderBasePage*>(previous);
     if (prevPage) {
         m_searchTerm = prevPage->getSerachTerm();
@@ -333,4 +376,6 @@ void NewInstanceDialog::selectedPageChanged(BasePage* previous, BasePage* select
     if (nextPage) {
         nextPage->setSearchTerm(m_searchTerm);
     }
+    updateInstanceFields(selected);
+    updateDialogState();
 }

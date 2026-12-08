@@ -37,6 +37,7 @@
 #pragma once
 
 #include <QListView>
+#include <QMap>
 #include <QModelIndex>
 #include <QWidget>
 
@@ -59,6 +60,7 @@ class PageContainer : public QWidget, public BasePageContainer {
     explicit PageContainer(BasePageProvider* pageProvider,
                            QString defaultId = QString(),
                            QWidget* parent = nullptr);
+    PageContainer(BasePageProvider* pageProvider, QString defaultId, QWidget* parent, const QMap<QString, QString>& sectionTitles);
     ~PageContainer() override = default;
 
     void addButtons(QWidget* buttons);

@@ -52,6 +52,7 @@
 #include "settings/SettingsObject.h"
 
 static constexpr QLatin1String g_defaultLangCode("en_US");
+static constexpr QLatin1String g_russianLangCode("ru");
 
 namespace {
 enum class FileType : std::uint8_t { None, Qm, Po };
@@ -163,6 +164,7 @@ struct TranslationsModel::Private {
     QString m_selectedLanguage = g_defaultLangCode;
     std::unique_ptr<QTranslator> m_qtTranslator;
     std::unique_ptr<QTranslator> m_appTranslator;
+    std::unique_ptr<POTranslator> m_centralisedTranslator;
 
     Net::Download* m_indexTask = nullptr;
     QString m_downloadingTranslation;
@@ -269,9 +271,14 @@ void TranslationsModel::reloadLocalFiles()
     const auto indexPath = d->m_dir.absoluteFilePath("index_v2.json");
     if (!QFileInfo::exists(indexPath)) {
         downloadIndex();
-        return;
+    } else {
+        readIndex(indexPath, languages);
     }
-    readIndex(indexPath, languages);
+    if (!languages.contains(g_russianLangCode)) {
+        auto russian = Language(g_russianLangCode);
+        russian.updated = true;
+        languages.insert(g_russianLangCode, russian);
+    }
     auto entries = d->m_dir.entryInfoList({ "mmc_*.qm", "*.po" }, QDir::Files | QDir::NoDotAndDotDot);
     for (auto& entry : entries) {
         auto completeSuffix = entry.completeSuffix();
@@ -461,6 +468,10 @@ bool TranslationsModel::selectLanguage(QString key) const
     }
 
     // uninstall existing translators if there are any
+    if (d->m_centralisedTranslator) {
+        QCoreApplication::removeTranslator(d->m_centralisedTranslator.get());
+        d->m_centralisedTranslator.reset();
+    }
     if (d->m_appTranslator) {
         QCoreApplication::removeTranslator(d->m_appTranslator.get());
         d->m_appTranslator.reset();
@@ -529,6 +540,10 @@ bool TranslationsModel::selectLanguage(QString key) const
         }
     } else {
         d->m_appTranslator.reset();
+    }
+    if (langCode == g_russianLangCode) {
+        d->m_centralisedTranslator = std::make_unique<POTranslator>(QStringLiteral(":/translations/centralised_ru.po"));
+        successful = QCoreApplication::installTranslator(d->m_centralisedTranslator.get()) || successful;
     }
     d->m_selectedLanguage = langCode;
     return successful;

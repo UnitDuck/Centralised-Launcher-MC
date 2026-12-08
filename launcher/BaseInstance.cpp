@@ -404,7 +404,15 @@ void BaseInstance::setIconKey(QString val)
 
 QString BaseInstance::iconKey() const
 {
-    return m_settings->get("iconKey").toString();
+    const auto key = m_settings->get("iconKey").toString();
+    if ((key == "default" || key.isEmpty()) && isSubscribed())
+        return QString::fromLatin1(SubscriptionIconKey);
+    return key;
+}
+
+bool BaseInstance::isSubscribed() const
+{
+    return QFileInfo(QDir(instanceRoot()).filePath("subscription.json")).isFile();
 }
 
 void BaseInstance::setName(QString val)

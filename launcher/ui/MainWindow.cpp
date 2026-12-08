@@ -39,6 +39,7 @@
  */
 
 #include "Application.h"
+#include "minecraft/PackUpdate.h"
 #include "BuildConfig.h"
 #include "FileSystem.h"
 
@@ -64,6 +65,7 @@
 #include <QMainWindow>
 #include <QMenu>
 #include <QMenuBar>
+#include <QLockFile>
 #include <QMessageBox>
 #include <QProgressDialog>
 #include <QShortcut>
@@ -108,6 +110,7 @@
 #include "ui/instanceview/InstanceDelegate.h"
 #include "ui/instanceview/InstanceProxyModel.h"
 #include "ui/instanceview/InstanceView.h"
+#include "ui/pages/global/AccountListPage.h"
 #include "ui/themes/ITheme.h"
 #include "ui/themes/ThemeManager.h"
 #include "ui/widgets/LabeledToolButton.h"
@@ -151,6 +154,12 @@ MainWindow::MainWindow(QWidget* parent) : QMainWindow(parent), ui(new Ui::MainWi
 
     setWindowIcon(APPLICATION->logo());
     setWindowTitle(APPLICATION->applicationDisplayName());
+#if defined(Q_OS_WIN) || defined(Q_OS_MACOS)
+    ui->actionJoinWithInvite->setIcon(APPLICATION->logo());
+    connect(ui->actionJoinWithInvite, &QAction::triggered, this, [this] { addInstance({}, {}, true); });
+#else
+    ui->actionJoinWithInvite->setVisible(false);
+#endif
 #ifndef QT_NO_ACCESSIBILITY
     setAccessibleName(BuildConfig.LAUNCHER_DISPLAYNAME);
 #endif
@@ -191,17 +200,11 @@ MainWindow::MainWindow(QWidget* parent) : QMainWindow(parent), ui(new Ui::MainWi
         ui->instanceToolBar->addContextMenuAction(ui->actionLockToolbars);
     }
 
-    // set the menu for the folders help, accounts, and export tool buttons
+    // Set up the folders, accounts, and export menus.
     {
         auto foldersMenuButton = dynamic_cast<QToolButton*>(ui->mainToolBar->widgetForAction(ui->actionFoldersButton));
         ui->actionFoldersButton->setMenu(ui->foldersMenu);
         foldersMenuButton->setPopupMode(QToolButton::InstantPopup);
-
-        helpMenuButton = dynamic_cast<QToolButton*>(ui->mainToolBar->widgetForAction(ui->actionHelpButton));
-        ui->actionHelpButton->setMenu(new QMenu(this));
-        ui->actionHelpButton->menu()->addActions(ui->helpMenu->actions());
-        ui->actionHelpButton->menu()->removeAction(ui->actionCheckUpdate);
-        helpMenuButton->setPopupMode(QToolButton::InstantPopup);
 
         auto accountMenuButton = dynamic_cast<QToolButton*>(ui->mainToolBar->widgetForAction(ui->actionAccountsButton));
         accountMenuButton->setPopupMode(QToolButton::InstantPopup);
@@ -331,7 +334,10 @@ MainWindow::MainWindow(QWidget* parent) : QMainWindow(parent), ui(new Ui::MainWi
         view->setModel(proxymodel);
         view->setSourceOfGroupCollapseStatus(
             [](const QString& groupName) -> bool { return APPLICATION->instances()->isGroupCollapsed(groupName); });
-        connect(view, &InstanceView::groupStateChanged, APPLICATION->instances(), &InstanceList::on_GroupStateChanged);
+        connect(view, &InstanceView::groupStateChanged, this, [](const QString& group, bool collapsed) {
+            if (group != InstanceViewRoles::SubscribedGroup)
+                APPLICATION->instances()->on_GroupStateChanged(group, collapsed);
+        });
         ui->horizontalLayout->addWidget(view);
     }
     // The cat background
@@ -383,10 +389,11 @@ MainWindow::MainWindow(QWidget* parent) : QMainWindow(parent), ui(new Ui::MainWi
     statusBar()->addPermanentWidget(m_statusLeft, 1);
     statusBar()->addPermanentWidget(m_statusCenter, 0);
 
-    // Add "manage accounts" button, right align
+    // Right-align the account controls.
     QWidget* spacer = new QWidget();
     spacer->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Expanding);
-    ui->mainToolBar->insertWidget(ui->actionAccountsButton, spacer);
+    ui->mainToolBar->insertWidget(ui->actionCreateAccount, spacer);
+    connect(ui->actionCreateAccount, &QAction::triggered, this, [this] { AccountListPage::addOfflineAccount(this); });
 
     // Use undocumented property... https://stackoverflow.com/questions/7121718/create-a-scrollbar-in-a-submenu-qt
     ui->accountsMenu->setStyleSheet("QMenu { menu-scrollable: 1; }");
@@ -465,10 +472,6 @@ void MainWindow::retranslateUi()
 
     changeIconButton->setToolTip(ui->actionChangeInstIcon->toolTip());
     renameButton->setToolTip(ui->actionRenameInstance->toolTip());
-
-    // replace the %1 with the launcher display name in some actions
-    if (helpMenuButton->toolTip().contains("%1"))
-        helpMenuButton->setToolTip(helpMenuButton->toolTip().arg(BuildConfig.LAUNCHER_DISPLAYNAME));
 
     for (auto action : ui->helpMenu->actions()) {
         if (action->text().contains("%1"))
@@ -553,13 +556,16 @@ void MainWindow::showInstanceContextMenu(const QPoint& pos)
         actions.prepend(actionVoid);
     } else {
         auto group = view->groupNameAt(pos);
+        const bool subscribedGroup = group == InstanceViewRoles::SubscribedGroup;
 
-        QAction* actionVoid = new QAction(group.isNull() ? BuildConfig.LAUNCHER_DISPLAYNAME : group, this);
+        const auto title = subscribedGroup ? InstanceView::tr("Subscribed instances")
+                                           : group.isNull() ? BuildConfig.LAUNCHER_DISPLAYNAME : group;
+        QAction* actionVoid = new QAction(title, this);
         actionVoid->setEnabled(false);
 
         QAction* actionCreateInstance = new QAction(tr("&Create instance"), this);
         actionCreateInstance->setToolTip(ui->actionAddInstance->toolTip());
-        if (!group.isNull()) {
+        if (!group.isNull() && !subscribedGroup) {
             QVariantMap instance_action_data;
             instance_action_data["group"] = group;
             actionCreateInstance->setData(instance_action_data);
@@ -570,7 +576,7 @@ void MainWindow::showInstanceContextMenu(const QPoint& pos)
         actions.prepend(actionSep);
         actions.prepend(actionVoid);
         actions.append(actionCreateInstance);
-        if (!group.isNull()) {
+        if (!group.isEmpty() && !subscribedGroup) {
             QAction* actionDeleteGroup = new QAction(tr("&Delete group"), this);
             connect(actionDeleteGroup, &QAction::triggered, this, [this, group] { deleteGroup(group); });
             actions.append(actionDeleteGroup);
@@ -582,6 +588,50 @@ void MainWindow::showInstanceContextMenu(const QPoint& pos)
     }
     QMenu myMenu;
     myMenu.addActions(actions);
+    if (onInstance && m_selectedInstance &&
+        view->indexAt(pos).data(InstanceList::SubscribedRole).toBool()) {
+        const auto id = m_selectedInstance->id();
+        auto* unsubscribe = myMenu.addAction(tr("Unsubscribe…"));
+        connect(unsubscribe, &QAction::triggered, this, [this, id] {
+            auto* list = APPLICATION->instances();
+            auto* instance = list->getInstanceById(id);
+            if (!instance)
+                return;
+            const auto root = instance->instanceRoot();
+            QLockFile lock(QDir(root).filePath("subscription.lock"));
+            lock.setStaleLockTime(0);
+            if (instance->isRunning() || !lock.tryLock() || PackUpdate::gameProcessMayBeRunning(root)) {
+                QMessageBox::warning(this, tr("Unsubscribe"), tr("Close Minecraft or wait for the pack operation to finish."));
+                return;
+            }
+            QMessageBox message(QMessageBox::Question, tr("Unsubscribe"),
+                                tr("Stop receiving pack updates for this instance?"), QMessageBox::Cancel, this);
+            auto* keep = message.addButton(tr("Keep local instance"), QMessageBox::AcceptRole);
+            auto* trash = message.addButton(tr("Move instance to trash"), QMessageBox::DestructiveRole);
+            message.setDefaultButton(keep);
+            message.exec();
+            if (message.clickedButton() != keep && message.clickedButton() != trash)
+                return;
+            if (message.clickedButton() == trash && !checkLinkedInstances(id, this, tr("Moving to trash")))
+                return;
+            if (const auto error = PackUpdate::unsubscribe(root, instance->gameRoot()); !error.isEmpty()) {
+                QMessageBox::warning(this, tr("Unsubscribe failed"), error);
+                return;
+            }
+            lock.unlock();
+            const auto index = list->getInstanceIndexById(id);
+            emit list->dataChanged(index, index);
+            if (message.clickedButton() == trash) {
+                if (!list->trashInstance(id)) {
+                    QMessageBox::warning(this, tr("Instance kept"), tr("The instance was unsubscribed but could not be moved to trash."));
+                    return;
+                }
+                ui->actionUndoTrashInstance->setEnabled(list->trashedSomething());
+                APPLICATION->settings()->set("SelectedInstance", QString());
+                selectionBad();
+            }
+        });
+    }
     /*
     if (onInstance)
         myMenu.setEnabled(m_selectedInstance->canLaunch());
@@ -892,7 +942,7 @@ void MainWindow::on_actionCopyInstance_triggered()
     runModalTask(task.get());
 }
 
-void MainWindow::addInstance(const QString& url, const QMap<QString, QString>& extra_info)
+void MainWindow::addInstance(const QString& url, const QMap<QString, QString>& extra_info, bool joinWithInvite)
 {
     QString groupName;
     do {
@@ -912,7 +962,7 @@ void MainWindow::addInstance(const QString& url, const QMap<QString, QString>& e
         groupName = APPLICATION->settings()->get("LastUsedGroupForNewInstance").toString();
     }
 
-    NewInstanceDialog newInstDlg(groupName, url, extra_info, this);
+    NewInstanceDialog newInstDlg(groupName, url, extra_info, this, joinWithInvite);
     if (!newInstDlg.exec())
         return;
 
@@ -1208,8 +1258,9 @@ void MainWindow::on_actionChangeInstIcon_triggered()
         return;
 
     IconPickerDialog dlg(this);
-    dlg.execWithSelection(m_selectedInstance->iconKey());
-    if (dlg.result() == QDialog::Accepted) {
+    const auto iconKey = m_selectedInstance->iconKey();
+    dlg.execWithSelection(iconKey);
+    if (dlg.result() == QDialog::Accepted && dlg.selectedIconKey != iconKey) {
         m_selectedInstance->setIconKey(dlg.selectedIconKey);
         auto icon = APPLICATION->icons()->getIcon(dlg.selectedIconKey);
         ui->actionChangeInstIcon->setIcon(icon);
@@ -1671,6 +1722,7 @@ void MainWindow::instanceChanged(const QModelIndex& current, [[maybe_unused]] co
     if (m_selectedInstance) {
         ui->instanceToolBar->setEnabled(true);
         setInstanceActionsEnabled(true);
+        ui->actionChangeInstGroup->setEnabled(!current.data(InstanceList::SubscribedRole).toBool());
         ui->actionLaunchInstance->setEnabled(m_selectedInstance->canLaunch());
 
         ui->actionKillInstance->setEnabled(m_selectedInstance->isRunning());

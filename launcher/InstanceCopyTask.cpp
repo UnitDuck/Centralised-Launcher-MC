@@ -1,5 +1,6 @@
 #include "InstanceCopyTask.h"
 #include <QDebug>
+#include <QFile>
 #include <QtConcurrentRun>
 #include <memory>
 #include "FileSystem.h"
@@ -142,6 +143,13 @@ void InstanceCopyTask::copyFinished()
     auto successful = m_copyFuture.result();
     if (!successful) {
         emitFailed(tr("Instance folder copy failed."));
+        return;
+    }
+
+    const auto subscription = FS::PathCombine(m_stagingPath, "subscription.json");
+    const QFileInfo subscriptionInfo(subscription);
+    if ((subscriptionInfo.exists() || subscriptionInfo.isSymLink()) && !QFile::remove(subscription)) {
+        emitFailed(tr("Could not detach the copied instance from its subscription."));
         return;
     }
 

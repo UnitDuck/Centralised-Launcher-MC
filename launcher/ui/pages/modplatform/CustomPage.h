@@ -51,11 +51,12 @@ class CustomPage : public QWidget, public BasePage {
     Q_OBJECT
 
    public:
-    explicit CustomPage(NewInstanceDialog* dialog, QWidget* parent = 0);
+    enum class Mode { Vanilla, ModLoader };
+    explicit CustomPage(NewInstanceDialog* dialog, Mode mode);
     virtual ~CustomPage();
-    virtual QString displayName() const override { return tr("Custom"); }
+    virtual QString displayName() const override { return m_mode == Mode::Vanilla ? tr("Vanilla Minecraft") : tr("Mod Loader"); }
     virtual QIcon icon() const override { return QIcon::fromTheme("minecraft"); }
-    virtual QString id() const override { return "vanilla"; }
+    virtual QString id() const override { return m_mode == Mode::Vanilla ? "vanilla" : "loaders"; }
     virtual QString helpPage() const override { return "Vanilla-platform"; }
     virtual bool shouldDisplay() const override;
     void retranslate() override;
@@ -81,6 +82,7 @@ class CustomPage : public QWidget, public BasePage {
 
    private:
     bool initialized = false;
+    Mode m_mode;
     NewInstanceDialog* dialog = nullptr;
     Ui::CustomPage* ui = nullptr;
     bool m_versionSetByUser = false;

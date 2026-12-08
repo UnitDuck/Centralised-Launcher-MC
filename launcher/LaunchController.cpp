@@ -40,6 +40,11 @@
 
 #include "Application.h"
 #include "launch/steps/PrintServers.h"
+#include "minecraft/ManagedPackBundle.h"
+#include "minecraft/LocalPackImportTask.h"
+#include "minecraft/MinecraftInstance.h"
+#include "minecraft/PackProfile.h"
+#include "minecraft/PackUpdate.h"
 #include "minecraft/auth/AccountData.h"
 #include "minecraft/auth/AccountList.h"
 
@@ -54,6 +59,7 @@
 #include <QInputDialog>
 #include <QList>
 #include <QPushButton>
+#include <QTimer>
 #include <utility>
 
 #include "BuildConfig.h"
@@ -75,6 +81,84 @@ void LaunchController::executeTask()
     if (!JavaCommon::checkJVMArgs(m_instance->settings()->get("JvmArgs").toString(), m_parentWidget)) {
         emitFailed(tr("Invalid Java arguments specified. Please fix this first."));
         return;
+    }
+
+    const auto instanceRoot = m_instance->instanceRoot();
+    const QDir root(instanceRoot);
+    const QFileInfo subscription(root.filePath("subscription.json"));
+    if (subscription.exists() || subscription.isSymLink()) {
+        auto* minecraft = qobject_cast<MinecraftInstance*>(m_instance);
+        m_subscriptionLock = std::make_unique<QLockFile>(root.filePath("subscription.lock"));
+        m_subscriptionLock->setStaleLockTime(0);
+        if (!minecraft || m_instance->isRunning() || !m_subscriptionLock->tryLock() || PackUpdate::gameProcessMayBeRunning(instanceRoot)) {
+            emitFailed(tr("Close Minecraft or wait for the current pack operation before launching this instance."));
+            return;
+        }
+        const auto before = ManagedPack::readLocalState(instanceRoot);
+        minecraft->saveNow();
+        for (;;) {
+            LocalPackImportTask update(LocalPackImportTask::UpdateSubscription{}, instanceRoot, m_instance->gameRoot());
+            ProgressDialog progress(m_parentWidget);
+            progress.setSkipButton(true, tr("Cancel"));
+            progress.execWithTask(&update);
+            if (update.wasSuccessful())
+                break;
+            if (update.getState() == Task::State::AbortedByUser) {
+                emitAborted();
+                return;
+            }
+            const auto reason = update.failReason().isEmpty() ? tr("The pack update did not finish.") : update.failReason();
+            QMessageBox message(QMessageBox::Warning, tr("Pack update failed"), reason, QMessageBox::Cancel, m_parentWidget);
+            message.setTextFormat(Qt::PlainText);
+            auto* retry = message.addButton(tr("Retry"), QMessageBox::AcceptRole);
+            QPushButton* play = nullptr;
+            if (PackUpdate::installedUsable(instanceRoot, m_instance->gameRoot())) {
+                play = message.addButton(tr("Play installed version"), QMessageBox::ActionRole);
+                message.setInformativeText(tr("The server may require a newer pack revision."));
+            }
+            message.exec();
+            if (message.clickedButton() == retry)
+                continue;
+            if (play && message.clickedButton() == play)
+                break;
+            emitAborted();
+            return;
+        }
+        const auto after = PackUpdate::installedInventory(instanceRoot);
+        if (after.isEmpty()) {
+            const auto error = tr("The installed mod list for this subscription is missing or inconsistent. Check the invite and reinstall the pack if needed.");
+            QMessageBox::warning(m_parentWidget, tr("Installed pack could not be verified"), error);
+            emitFailed(error);
+            return;
+        }
+        auto* profile = minecraft->getPackProfile();
+        if ((before.value("minecraft") != after.value("minecraft") || before.value("fabricLoader") != after.value("fabricLoader") ||
+             profile->getComponentVersion("net.minecraft") != after.value("minecraft").toString() ||
+             profile->getComponentVersion("net.fabricmc.fabric-loader") != after.value("fabricLoader").toString()) &&
+            !profile->reload(Net::Mode::Online, true)) {
+            emitFailed(tr("Could not load the updated Minecraft and Fabric profile."));
+            return;
+        }
+
+        const auto extras = ManagedPack::extraMods(m_instance->gameRoot(), after);
+        if (!extras.isEmpty()) {
+            QMessageBox dialog(QMessageBox::Question, tr("Extra mods in a subscribed pack"),
+                               tr("These mods are outside the publisher's installed mod list. Move them to a held-mods folder inside this instance before launching?"),
+                               QMessageBox::Cancel, m_parentWidget);
+            dialog.setInformativeText(extras.mid(0, 10).join('\n') +
+                                      (extras.size() > 10 ? tr("\n…and %1 more").arg(extras.size() - 10) : QString{}));
+            dialog.setTextFormat(Qt::PlainText);
+            auto* move = dialog.addButton(tr("Move Mods and Continue"), QMessageBox::AcceptRole);
+            dialog.exec();
+            if (dialog.clickedButton() != move) {
+                emitAborted();
+                return;
+            }
+            if (!ManagedPack::holdExtraMods(m_instance->instanceRoot(), m_instance->gameRoot(), extras)) {
+                emitFailed(tr("Could not move all extra mods. Check the mods folder and any held-mods folders in the instance."));
+                return;
+            }
+        }
     }
 
     login();
@@ -383,6 +467,10 @@ void LaunchController::launchInstance()
 {
     Q_ASSERT(m_instance != nullptr);
     Q_ASSERT(m_session.get() != nullptr);
+    if (!confirmServerLogin()) {
+        emitAborted();
+        return;
+    }
 
     if (!m_instance->reloadSettings()) {
         QMessageBox::critical(m_parentWidget, tr("Error!"), tr("Couldn't load the instance profile."));
@@ -440,6 +528,29 @@ void LaunchController::launchInstance()
     m_launcher->start();
 }
 
+bool LaunchController::confirmServerLogin() const
+{
+    if (!m_subscriptionLock)
+        return true;
+    const auto server = ManagedPack::readLocalState(m_instance->instanceRoot()).value("server").toObject();
+    const auto mode = server.value("loginMode").toString();
+    const bool online = m_actualLaunchMode == LaunchMode::Normal && m_accountToUse && !m_session->access_token.isEmpty();
+    const bool microsoft = online && m_accountToUse->accountType() == AccountType::MSA && !m_session->wantsElyPatch;
+    const bool ely = online && m_accountToUse->accountType() == AccountType::Ely && m_session->wantsElyPatch;
+    QString requirement;
+    if (mode == "microsoft" && !microsoft)
+        requirement = tr("Use a Microsoft account in online mode with Ely.by patching disabled to join this server.");
+    else if (mode == "elyby" && !ely)
+        requirement = tr("Use an Ely.by account in online mode with Ely.by patching enabled to join this server.");
+    if (requirement.isEmpty())
+        return true;
+    QMessageBox message(QMessageBox::Warning, tr("Server sign-in mismatch"), requirement, QMessageBox::Cancel, m_parentWidget);
+    auto* proceed = message.addButton(tr("Launch anyway"), QMessageBox::ActionRole);
+    message.setInformativeText(tr("You can still open Minecraft for singleplayer."));
+    message.exec();
+    return message.clickedButton() == proceed;
+}
+
 void LaunchController::readyForLaunch()
 {
     if (!m_profiler) {
@@ -489,6 +600,32 @@ void LaunchController::onSucceeded()
 
 void LaunchController::onFailed(QString reason)
 {
+    if (m_subscriptionLock && !m_usingPreviousSnapshot && !m_instance->isRunning() &&
+        PackUpdate::hasPrevious(m_instance->instanceRoot())) {
+        QMessageBox message(QMessageBox::Warning, tr("Minecraft launch failed"), reason, QMessageBox::Close, m_parentWidget);
+        message.setTextFormat(Qt::PlainText);
+        message.setInformativeText(tr("You can try the previous local pack. The server may require the latest version. "
+                                      "If you opened a world in a newer Minecraft version, restore its world backup before reopening it."));
+        auto* restore = message.addButton(tr("Restore and play previous pack"), QMessageBox::ActionRole);
+        message.exec();
+        if (message.clickedButton() == restore) {
+            m_usingPreviousSnapshot = true;
+            QTimer::singleShot(0, this, [this] {
+                auto* minecraft = qobject_cast<MinecraftInstance*>(m_instance);
+                minecraft->saveNow();
+                auto error = PackUpdate::restorePrevious(m_instance->instanceRoot(), m_instance->gameRoot());
+                if (error.isEmpty() && !minecraft->getPackProfile()->reload(Net::Mode::Online, true))
+                    error = tr("Could not load the restored Minecraft and Fabric profile.");
+                if (!error.isEmpty()) {
+                    QMessageBox::warning(m_parentWidget, tr("Pack restore failed"), error);
+                    emitFailed(error);
+                    return;
+                }
+                launchInstance();
+            });
+            return;
+        }
+    }
     if (m_instance->settings()->get("ShowConsoleOnError").toBool()) {
         APPLICATION->showInstanceWindow(m_instance, "console");
     }

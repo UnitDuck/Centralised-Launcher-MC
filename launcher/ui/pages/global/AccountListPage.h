@@ -67,6 +67,7 @@ class AccountListPage : public QMainWindow, public BasePage {
     QString id() const override { return "accounts"; }
     QString helpPage() const override { return "getting-started/adding-an-account"; }
     void retranslate() override;
+    static void addOfflineAccount(QWidget* parent);
 
    public slots:
     void on_actionAddMicrosoft_triggered();

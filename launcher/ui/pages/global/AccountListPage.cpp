@@ -153,24 +153,30 @@ void AccountListPage::on_actionAddEly_triggered()
 
 void AccountListPage::on_actionAddOffline_triggered()
 {
-    if (!m_accounts->anyAccountIsValid()) {
-        QMessageBox::warning(this, tr("Error"),
+    addOfflineAccount(this);
+}
+
+void AccountListPage::addOfflineAccount(QWidget* parent)
+{
+    auto* accounts = APPLICATION->accounts();
+    if (!accounts->anyAccountIsValid()) {
+        QMessageBox::warning(parent, tr("Error"),
                              tr("You must add a Microsoft account that owns Minecraft before you can add an offline account."
                                 "<br><br>"
                                 "If you have lost your account you can contact Microsoft for support."));
         return;
     }
 
-    ChooseOfflineNameDialog dialog(tr("Please enter your desired username to add your offline account."), this);
+    ChooseOfflineNameDialog dialog(tr("Please enter your desired username to add your offline account."), parent);
     if (dialog.exec() != QDialog::Accepted) {
         return;
     }
 
     if (const MinecraftAccountPtr account = MinecraftAccount::createOffline(dialog.getUsername())) {
         account->login()->start();  // The task will complete here.
-        m_accounts->addAccount(account);
-        if (m_accounts->count() == 1) {
-            m_accounts->setDefaultAccount(account);
+        accounts->addAccount(account);
+        if (accounts->count() == 1) {
+            accounts->setDefaultAccount(account);
         }
     }
 }

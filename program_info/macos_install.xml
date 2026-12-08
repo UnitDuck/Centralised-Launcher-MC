@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<installer-gui-script minSpecVersion="2">
+    <title>CentralisedMC</title>
+    <domains enable_anywhere="false" enable_currentUserHome="true" enable_localSystem="false"/>
+    <options customize="never" require-scripts="false" hostArchitectures="arm64,x86_64"/>
+    <choices-outline>
+        <line choice="launcher"/>
+    </choices-outline>
+    <choice id="launcher" title="CentralisedMC">
+        <pkg-ref id="io.github.unitduck.CentralisedLauncher.installer"/>
+    </choice>
+    <pkg-ref id="io.github.unitduck.CentralisedLauncher.installer">LauncherComponent.pkg</pkg-ref>
+</installer-gui-script>

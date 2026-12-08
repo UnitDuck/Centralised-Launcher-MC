@@ -364,6 +364,7 @@ QString getDesktopDir();
 
 // Get the Directory representing the User's Applications directory
 QString getApplicationsDir();
+QString launcherDataPath();
 
 // Overrides one folder with the contents of another, preserving items exclusive to the first folder
 // Equivalent to doing QDir::rename, but allowing for overrides

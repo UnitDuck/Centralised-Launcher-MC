@@ -52,6 +52,7 @@
 #include "Json.h"
 
 #include "InstanceImportTask.h"
+#include "minecraft/LocalPackImportTask.h"
 #include "net/NetJob.h"
 
 class UrlValidator : public QValidator {
@@ -106,9 +107,18 @@ void ImportPage::updateState()
     if (ui->modpackEdit->hasAcceptableInput()) {
         QString input = ui->modpackEdit->text().trimmed();
         auto url = QUrl::fromUserInput(input);
+        if (!url.isLocalFile() && url.fileName().endsWith(".clpack", Qt::CaseInsensitive)) {
+            dialog->setSuggestedPack();
+            return;
+        }
         if (url.isLocalFile()) {
             // FIXME: actually do some validation of what's inside here... this is fake AF
-            QFileInfo fi(input);
+            QFileInfo fi(url.toLocalFile());
+            if (fi.isFile() && fi.suffix().compare("clpack", Qt::CaseInsensitive) == 0) {
+                dialog->setSuggestedPack(fi.completeBaseName(), new LocalPackImportTask(fi.absoluteFilePath()));
+                dialog->setSuggestedIcon("default");
+                return;
+            }
 
             // Allow non-latin people to use ZIP files!
             bool isZip = QMimeDatabase().mimeTypeForUrl(url).suffixes().contains("zip");
@@ -206,10 +216,11 @@ void ImportPage::setExtraInfo(const QMap<QString, QString>& extra_info)
 void ImportPage::on_modpackBtn_clicked()
 {
     const QMimeType zip = QMimeDatabase().mimeTypeForName("application/zip");
-    auto filter = tr("Supported files") + QString(" (%1 *.mrpack)").arg(zip.globPatterns().join(" "));
+    auto filter = tr("Supported files") + QString(" (%1 *.mrpack *.clpack)").arg(zip.globPatterns().join(" "));
     filter += ";;" + zip.filterString();
     //: Option for filtering for *.mrpack files when importing
     filter += ";;" + tr("Modrinth pack") + " (*.mrpack)";
+    filter += ";;" + tr("CentralisedMC local pack") + " (*.clpack)";
     const QUrl url = QFileDialog::getOpenFileUrl(this, tr("Choose modpack"), modpackUrl(), filter);
     if (url.isValid()) {
         if (url.isLocalFile()) {

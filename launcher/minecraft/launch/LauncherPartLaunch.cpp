@@ -35,6 +35,8 @@
 
 #include "LauncherPartLaunch.h"
 
+#include <QDir>
+#include <QFileInfo>
 #include <QRegularExpression>
 #include <QStandardPaths>
 
@@ -43,6 +45,7 @@
 #include "FileSystem.h"
 #include "launch/LaunchTask.h"
 #include "minecraft/MinecraftInstance.h"
+#include "minecraft/PackUpdate.h"
 
 #ifdef Q_OS_LINUX
 #include "gamemode_client.h"
@@ -171,6 +174,8 @@ void LauncherPartLaunch::on_state(LoggedProcess::State state)
         }
         case LoggedProcess::Aborted:
         case LoggedProcess::Crashed: {
+            if (m_managedProcess)
+                PackUpdate::forgetGameProcess(m_parent->instance()->instanceRoot());
             m_parent->setPid(-1);
             m_parent->instance()->setMinecraftRunning(false);
             emitFailed(tr("Game crashed."));
@@ -178,6 +183,8 @@ void LauncherPartLaunch::on_state(LoggedProcess::State state)
         }
         case LoggedProcess::Finished: {
             auto instance = m_parent->instance();
+            if (m_managedProcess)
+                PackUpdate::forgetGameProcess(instance->instanceRoot());
             if (instance->settings()->get("CloseAfterLaunch").toBool())
                 APPLICATION->showMainWindow();
 
@@ -195,7 +202,16 @@ void LauncherPartLaunch::on_state(LoggedProcess::State state)
             emitSucceeded();
             break;
         }
-        case LoggedProcess::Running:
+        case LoggedProcess::Running: {
+            const auto root = m_parent->instance()->instanceRoot();
+            if (QFileInfo::exists(QDir(root).filePath("subscription.json"))) {
+                if (!PackUpdate::rememberGameProcess(root, m_process.processId())) {
+                    emit logLine(tr("Could not record the managed Minecraft process."), MessageLevel::Fatal);
+                    m_process.kill();
+                    return;
+                }
+                m_managedProcess = true;
+            }
             emit logLine(QString("Minecraft process ID: %1\n\n").arg(m_process.processId()), MessageLevel::Launcher);
             m_parent->setPid(m_process.processId());
             // send the launch script to the launcher part
@@ -204,6 +220,7 @@ void LauncherPartLaunch::on_state(LoggedProcess::State state)
             mayProceed = true;
             emit readyForLaunch();
             break;
+        }
         default:
             break;
     }

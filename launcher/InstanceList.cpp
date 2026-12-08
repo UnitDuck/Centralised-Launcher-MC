@@ -178,7 +178,10 @@ QVariant InstanceList::data(const QModelIndex& index, int role) const
             return pdata->name();
         }
         case Qt::AccessibleTextRole: {
-            return tr("%1 Instance").arg(pdata->name());
+            return pdata->isSubscribed() ? tr("%1 Instance (Subscribed)").arg(pdata->name()) : tr("%1 Instance").arg(pdata->name());
+        }
+        case SubscribedRole: {
+            return pdata->isSubscribed();
         }
         case Qt::ToolTipRole: {
             return pdata->instanceRoot();

@@ -65,10 +65,9 @@ class PageEntryFilterModel : public QSortFilterProxyModel {
    protected:
     bool filterAcceptsRow(int sourceRow, const QModelIndex& sourceParent) const override
     {
-        const QString pattern = filterRegularExpression().pattern();
         auto* const model = static_cast<PageModel*>(sourceModel());
-        auto* const page = model->pages().at(sourceRow);
-        if (!page->shouldDisplay()) {
+        auto* const page = model->pageAt(sourceRow);
+        if (page && !page->shouldDisplay()) {
             return false;
         }
         // Regular contents check, then check page-filter.
@@ -77,6 +76,11 @@ class PageEntryFilterModel : public QSortFilterProxyModel {
 };
 
 PageContainer::PageContainer(BasePageProvider* pageProvider, QString defaultId, QWidget* parent)
+    : PageContainer(pageProvider, std::move(defaultId), parent, {})
+{}
+
+PageContainer::PageContainer(BasePageProvider* pageProvider, QString defaultId, QWidget* parent,
+                             const QMap<QString, QString>& sectionTitles)
     : QWidget(parent)
     , m_proxyModel(new PageEntryFilterModel(this))
     , m_model(new PageModel(this))
@@ -84,22 +88,19 @@ PageContainer::PageContainer(BasePageProvider* pageProvider, QString defaultId, 
     createUI();
     useSidebarStyle(true);
 
-    int counter = 0;
     auto pages = pageProvider->getPages();
     for (auto* page : pages) {
         auto* widget = dynamic_cast<QWidget*>(page);
         widget->setParent(this);
         page->stackIndex = m_pageStack->addWidget(widget);
-        page->listIndex = counter;
         page->setParentContainer(this);
-        counter++;
         page->updateExtraInfo = [this](const QString& id, const QString& info) {
             if (m_currentPage && id == m_currentPage->id()) {
                 m_header->setText(m_currentPage->displayName() + info);
             }
         };
     }
-    m_model->setPages(pages);
+    m_model->setPages(pages, sectionTitles);
 
     m_proxyModel->setSourceModel(m_model);
     m_proxyModel->setFilterCaseSensitivity(Qt::CaseInsensitive);
@@ -124,7 +125,11 @@ bool PageContainer::selectPage(QString pageId)
         index = m_proxyModel->mapFromSource(m_model->index(page->listIndex));
     }
     if (!index.isValid()) {
-        index = m_proxyModel->index(0, 0);
+        for (auto* candidate : m_model->pages()) {
+            index = m_proxyModel->mapFromSource(m_model->index(candidate->listIndex));
+            if (index.isValid())
+                break;
+        }
     }
     if (index.isValid()) {
         m_pageList->setCurrentIndex(index);
@@ -151,14 +156,8 @@ const QList<BasePage*>& PageContainer::getPages() const
 void PageContainer::refreshContainer()
 {
     m_proxyModel->invalidate();
-    if (!m_currentPage->shouldDisplay()) {
-        auto index = m_proxyModel->index(0, 0);
-        if (index.isValid()) {
-            m_pageList->setCurrentIndex(index);
-        } else {
-            // FIXME: unhandled corner case: what to do when there's no page to select?
-        }
-    }
+    if (!m_currentPage || !m_currentPage->shouldDisplay())
+        selectPage({});
 }
 
 void PageContainer::createUI()
@@ -225,7 +224,7 @@ void PageContainer::showPage(int row)
         m_currentPage->closed();
     }
     if (row != -1) {
-        m_currentPage = m_model->pages().at(row);
+        m_currentPage = m_model->pageAt(row);
     } else {
         m_currentPage = nullptr;
     }
@@ -254,7 +253,9 @@ void PageContainer::currentChanged(const QModelIndex& current)
 {
     int selectedIndex = current.isValid() ? m_proxyModel->mapToSource(current).row() : -1;
 
-    auto* selected = m_model->pages().at(selectedIndex);
+    auto* selected = selectedIndex < 0 ? nullptr : m_model->pageAt(selectedIndex);
+    if (current.isValid() && !selected)
+        return;
     auto* previous = m_currentPage;
 
     emit selectedPageChanged(previous, selected);

@@ -18,6 +18,7 @@
 #include <BaseInstance.h>
 #include <icons/IconList.h>
 #include "Application.h"
+#include "InstanceList.h"
 #include "InstanceView.h"
 
 #include <QDebug>
@@ -32,6 +33,9 @@ InstanceProxyModel::InstanceProxyModel(QObject* parent) : QSortFilterProxyModel(
 
 QVariant InstanceProxyModel::data(const QModelIndex& index, int role) const
 {
+    if (role == InstanceViewRoles::GroupRole && index.data(InstanceList::SubscribedRole).toBool())
+        return InstanceViewRoles::SubscribedGroup;
+
     QVariant data = QSortFilterProxyModel::data(index, role);
     if (role == Qt::DecorationRole) {
         return QVariant(APPLICATION->icons()->getIcon(data.toString()));

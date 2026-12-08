@@ -141,6 +141,10 @@ class LocaleString : public QString {
 
 inline bool operator<(const LocaleString& lhs, const LocaleString& rhs)
 {
+    if (lhs == InstanceViewRoles::SubscribedGroup || rhs == InstanceViewRoles::SubscribedGroup)
+        return lhs == InstanceViewRoles::SubscribedGroup && rhs != InstanceViewRoles::SubscribedGroup;
+    if (lhs.isEmpty() || rhs.isEmpty())
+        return lhs.isEmpty() && !rhs.isEmpty();
     return (QString::localeAwareCompare(lhs, rhs) < 0);
 }
 
@@ -639,7 +643,7 @@ void InstanceView::dropEvent(QDropEvent* event)
             const VisualGroup* group = dropPos.first;
             auto hitResult = dropPos.second;
 
-            if (hitResult == VisualGroup::HitResult::NoHit) {
+            if (hitResult == VisualGroup::HitResult::NoHit || group->text == InstanceViewRoles::SubscribedGroup) {
                 viewport()->update();
                 return;
             }
@@ -673,7 +677,7 @@ void InstanceView::startDrag(Qt::DropActions supportedActions)
     executeDelayedItemsLayout();
 
     QModelIndexList indexes = selectionModel()->selectedIndexes();
-    if (indexes.count() == 0)
+    if (indexes.isEmpty() || indexes.first().data(InstanceList::SubscribedRole).toBool())
         return;
 
     QMimeData* mimeData = model()->mimeData(indexes);

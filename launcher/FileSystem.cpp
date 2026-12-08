@@ -890,6 +890,22 @@ QString getApplicationsDir()
     return QStandardPaths::writableLocation(QStandardPaths::ApplicationsLocation);
 }
 
+QString launcherDataPath()
+{
+#if defined(Q_OS_WIN) || defined(Q_OS_MACOS)
+    const auto dataPath = PathCombine(QStandardPaths::writableLocation(QStandardPaths::GenericDataLocation), BuildConfig.LAUNCHER_NAME);
+#ifdef Q_OS_WIN
+    const auto previousPath = PathCombine(QStandardPaths::writableLocation(QStandardPaths::AppDataLocation), "..");
+    // Keep using an existing Windows baseline profile in Roaming until a local profile exists.
+    if (!QFileInfo::exists(dataPath) && QFileInfo(PathCombine(previousPath, BuildConfig.LAUNCHER_CONFIGFILE)).isFile())
+        return previousPath;
+#endif
+    return dataPath;
+#else
+    return PathCombine(QStandardPaths::writableLocation(QStandardPaths::AppDataLocation), "..");
+#endif
+}
+
 QString quoteArgs(const QStringList& args, const QString& wrap, const QString& escapeChar, bool wrapOnlyIfNeeded = false)
 {
     QString result;

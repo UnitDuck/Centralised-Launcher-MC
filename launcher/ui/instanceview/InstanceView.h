@@ -45,6 +45,8 @@
 
 struct InstanceViewRoles {
     enum { GroupRole = Qt::UserRole, ProgressValueRole, ProgressMaximumRole };
+    // Internal display group key. User-entered group names cannot contain NUL.
+    inline static const QString SubscribedGroup = QString(1, QChar::Null);
 };
 
 class InstanceView : public QAbstractItemView {

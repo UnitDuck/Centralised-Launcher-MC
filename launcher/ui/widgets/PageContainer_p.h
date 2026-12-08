@@ -17,6 +17,7 @@
 
 #include <QEvent>
 #include <QListView>
+#include <QMap>
 #include <QScrollBar>
 #include <QStyledItemDelegate>
 
@@ -44,14 +45,34 @@ class PageModel : public QAbstractListModel {
     }
     virtual ~PageModel() {}
 
-    int rowCount(const QModelIndex& parent = QModelIndex()) const { return parent.isValid() ? 0 : m_pages.size(); }
+    int rowCount(const QModelIndex& parent = QModelIndex()) const override { return parent.isValid() ? 0 : m_rows.size(); }
+    BasePage* pageAt(int row) const { return m_rows.at(row).page; }
+
+    Qt::ItemFlags flags(const QModelIndex& index) const override
+    {
+        return index.isValid() && pageAt(index.row()) ? QAbstractListModel::flags(index) : Qt::NoItemFlags;
+    }
+
     QVariant data(const QModelIndex& index, int role = Qt::DisplayRole) const
     {
+        if (!index.isValid())
+            return {};
+        const auto& row = m_rows.at(index.row());
+        if (!row.page) {
+            if (role == Qt::DisplayRole)
+                return row.section;
+            if (role == Qt::FontRole) {
+                QFont font;
+                font.setBold(true);
+                return font;
+            }
+            return {};
+        }
         switch (role) {
             case Qt::DisplayRole:
-                return m_pages.at(index.row())->displayName();
+                return row.page->displayName();
             case Qt::DecorationRole: {
-                QIcon icon = m_pages.at(index.row())->icon();
+                QIcon icon = row.page->icon();
                 if (icon.isNull())
                     icon = m_emptyIcon;
                 // HACK: fixes icon stretching on windows. TODO: report Qt bug for this
@@ -61,10 +82,18 @@ class PageModel : public QAbstractListModel {
         return QVariant();
     }
 
-    void setPages(const QList<BasePage*>& pages)
+    void setPages(const QList<BasePage*>& pages, const QMap<QString, QString>& sectionTitles)
     {
         beginResetModel();
         m_pages = pages;
+        m_rows.clear();
+        for (auto* page : pages) {
+            const auto title = sectionTitles.value(page->id());
+            if (!title.isEmpty())
+                m_rows.append(Row{ nullptr, title });
+            page->listIndex = static_cast<int>(m_rows.size());
+            m_rows.append(Row{ page, {} });
+        }
         endResetModel();
     }
     const QList<BasePage*>& pages() const { return m_pages; }
@@ -78,6 +107,12 @@ class PageModel : public QAbstractListModel {
         return nullptr;
     }
 
+   private:
+    struct Row {
+        BasePage* page;
+        QString section;
+    };
+    QList<Row> m_rows;
     QList<BasePage*> m_pages;
     QIcon m_emptyIcon;
 };

@@ -56,10 +56,12 @@ class NewInstanceDialog : public QDialog, public BasePageProvider {
     explicit NewInstanceDialog(const QString& initialGroup,
                                const QString& url = QString(),
                                const QMap<QString, QString>& extra_info = {},
-                               QWidget* parent = 0);
+                               QWidget* parent = nullptr,
+                               bool joinWithInvite = false);
     ~NewInstanceDialog();
 
     void updateDialogState();
+    void setInviteVerified(bool verified);
 
     void setSuggestedPack(const QString& name = QString(), InstanceTask* task = nullptr);
     void setSuggestedPack(const QString& name, QString version, InstanceTask* task = nullptr);
@@ -100,6 +102,9 @@ class NewInstanceDialog : public QDialog, public BasePageProvider {
     QString importVersion;
 
     QString m_searchTerm;
+    bool m_inviteVerified = false;
 
     void importIconNow();
+    void updateInstanceFields(const BasePage* page);
+    QString displayedIconKey() const;
 };
