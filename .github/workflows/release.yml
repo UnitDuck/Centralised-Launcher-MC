@@ -34,7 +34,7 @@ jobs:
         uses: actions/checkout@v6
         with:
           submodules: "true"
-          path: "PineconeMC-source"
+          path: "ShanyraqMC-source"
       - name: Download artifacts
         uses: actions/download-artifact@v8
       - name: Grab and store version
@@ -43,51 +43,51 @@ jobs:
           echo "VERSION=$tag_name" >> $GITHUB_ENV
       - name: Package artifacts properly
         run: |
-          mv ${{ github.workspace }}/PineconeMC-source PineconeMC-${{ env.VERSION }}
-          mv PineconeMC-Linux-Qt6-Portable*/PineconeMC-portable.tar.gz PineconeMC-Linux-Qt6-Portable-${{ env.VERSION }}.tar.gz
-          mv PineconeMC-Linux-aarch64-Qt6-Portable*/PineconeMC-portable.tar.gz PineconeMC-Linux-aarch64-Qt6-Portable-${{ env.VERSION }}.tar.gz
-          mv PineconeMC-*.AppImage/PineconeMC-*-x86_64.AppImage PineconeMC-Linux-x86_64.AppImage
-          mv PineconeMC-*.AppImage.zsync/PineconeMC-*-x86_64.AppImage.zsync PineconeMC-Linux-x86_64.AppImage.zsync
-          mv PineconeMC-*.AppImage/PineconeMC-*-aarch64.AppImage PineconeMC-Linux-aarch64.AppImage
-          mv PineconeMC-*.AppImage.zsync/PineconeMC-*-aarch64.AppImage.zsync PineconeMC-Linux-aarch64.AppImage.zsync
-          mv PineconeMC-macOS*/PineconeMC.zip PineconeMC-macOS-${{ env.VERSION }}.zip
-          mv PineconeMC-macOS*/PineconeMC.dmg PineconeMC-macOS-${{ env.VERSION }}.dmg
+          mv ${{ github.workspace }}/ShanyraqMC-source ShanyraqMC-${{ env.VERSION }}
+          mv ShanyraqMC-Linux-Qt6-Portable*/ShanyraqMC-portable.tar.gz ShanyraqMC-Linux-Qt6-Portable-${{ env.VERSION }}.tar.gz
+          mv ShanyraqMC-Linux-aarch64-Qt6-Portable*/ShanyraqMC-portable.tar.gz ShanyraqMC-Linux-aarch64-Qt6-Portable-${{ env.VERSION }}.tar.gz
+          mv ShanyraqMC-*.AppImage/ShanyraqMC-*-x86_64.AppImage ShanyraqMC-Linux-x86_64.AppImage
+          mv ShanyraqMC-*.AppImage.zsync/ShanyraqMC-*-x86_64.AppImage.zsync ShanyraqMC-Linux-x86_64.AppImage.zsync
+          mv ShanyraqMC-*.AppImage/ShanyraqMC-*-aarch64.AppImage ShanyraqMC-Linux-aarch64.AppImage
+          mv ShanyraqMC-*.AppImage.zsync/ShanyraqMC-*-aarch64.AppImage.zsync ShanyraqMC-Linux-aarch64.AppImage.zsync
+          mv ShanyraqMC-macOS*/ShanyraqMC.zip ShanyraqMC-macOS-${{ env.VERSION }}.zip
+          mv ShanyraqMC-macOS*/ShanyraqMC.dmg ShanyraqMC-macOS-${{ env.VERSION }}.dmg
 
-          tar --exclude='.git' -czf PineconeMC-${{ env.VERSION }}.tar.gz PineconeMC-${{ env.VERSION }}
+          tar --exclude='.git' -czf ShanyraqMC-${{ env.VERSION }}.tar.gz ShanyraqMC-${{ env.VERSION }}
 
-          for d in CentralisedMC-Windows-MSVC*; do
+          for d in ShanyraqMC-Windows-MSVC*; do
             cd "${d}" || continue
             LEGACY="$(echo -n ${d} | grep -o Legacy || true)"
             ARM64="$(echo -n ${d} | grep -o arm64 || true)"
             INST="$(echo -n ${d} | grep -o Setup || true)"
             PORT="$(echo -n ${d} | grep -o Portable || true)"
-            NAME="CentralisedMC-Windows-MSVC"
+            NAME="ShanyraqMC-Windows-MSVC"
             test -z "${LEGACY}" || NAME="${NAME}-Legacy"
             test -z "${ARM64}" || NAME="${NAME}-arm64"
             test -z "${PORT}" || NAME="${NAME}-Portable"
-            test -z "${INST}" || mv CentralisedMC-Setup.exe ../${NAME}-Setup-${{ env.VERSION }}.exe
+            test -z "${INST}" || mv ShanyraqMC-Setup.exe ../${NAME}-Setup-${{ env.VERSION }}.exe
             test -n "${INST}" || zip -r -9 "../${NAME}-${{ env.VERSION }}.zip" *
             cd ..
           done
 
-          for d in CentralisedMC-Windows-MinGW-w64*; do
+          for d in ShanyraqMC-Windows-MinGW-w64*; do
             cd "${d}" || continue
             INST="$(echo -n ${d} | grep -o Setup || true)"
             PORT="$(echo -n ${d} | grep -o Portable || true)"
-            NAME="CentralisedMC-Windows-MinGW-w64"
+            NAME="ShanyraqMC-Windows-MinGW-w64"
             test -z "${PORT}" || NAME="${NAME}-Portable"
-            test -z "${INST}" || mv CentralisedMC-Setup.exe ../${NAME}-Setup-${{ env.VERSION }}.exe
+            test -z "${INST}" || mv ShanyraqMC-Setup.exe ../${NAME}-Setup-${{ env.VERSION }}.exe
             test -n "${INST}" || zip -r -9 "../${NAME}-${{ env.VERSION }}.zip" *
             cd ..
           done
 
-          for d in CentralisedMC-Windows-MinGW-arm64*; do
+          for d in ShanyraqMC-Windows-MinGW-arm64*; do
             cd "${d}" || continue
             INST="$(echo -n ${d} | grep -o Setup || true)"
             PORT="$(echo -n ${d} | grep -o Portable || true)"
-            NAME="CentralisedMC-Windows-MinGW-arm64"
+            NAME="ShanyraqMC-Windows-MinGW-arm64"
             test -z "${PORT}" || NAME="${NAME}-Portable"
-            test -z "${INST}" || mv CentralisedMC-Setup.exe ../${NAME}-Setup-${{ env.VERSION }}.exe
+            test -z "${INST}" || mv ShanyraqMC-Setup.exe ../${NAME}-Setup-${{ env.VERSION }}.exe
             test -n "${INST}" || zip -r -9 "../${NAME}-${{ env.VERSION }}.zip" *
             cd ..
           done
@@ -98,29 +98,29 @@ jobs:
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
           tag_name: ${{ github.ref }}
-          name: PineconeMC ${{ env.VERSION }}
+          name: ShanyraqMC ${{ env.VERSION }}
           draft: true
           prerelease: false
           fail_on_unmatched_files: true
           files: |
-            PineconeMC-Linux-x86_64.AppImage
-            PineconeMC-Linux-x86_64.AppImage.zsync
-            PineconeMC-Linux-aarch64.AppImage
-            PineconeMC-Linux-aarch64.AppImage.zsync
-            PineconeMC-Linux-Qt6-Portable-${{ env.VERSION }}.tar.gz
-            PineconeMC-Linux-aarch64-Qt6-Portable-${{ env.VERSION }}.tar.gz
-            CentralisedMC-Windows-MinGW-w64-${{ env.VERSION }}.zip
-            CentralisedMC-Windows-MinGW-w64-Portable-${{ env.VERSION }}.zip
-            CentralisedMC-Windows-MinGW-w64-Setup-${{ env.VERSION }}.exe
-            CentralisedMC-Windows-MinGW-arm64-${{ env.VERSION }}.zip
-            CentralisedMC-Windows-MinGW-arm64-Portable-${{ env.VERSION }}.zip
-            CentralisedMC-Windows-MinGW-arm64-Setup-${{ env.VERSION }}.exe
-            CentralisedMC-Windows-MSVC-arm64-${{ env.VERSION }}.zip
-            CentralisedMC-Windows-MSVC-arm64-Portable-${{ env.VERSION }}.zip
-            CentralisedMC-Windows-MSVC-arm64-Setup-${{ env.VERSION }}.exe
-            CentralisedMC-Windows-MSVC-${{ env.VERSION }}.zip
-            CentralisedMC-Windows-MSVC-Portable-${{ env.VERSION }}.zip
-            CentralisedMC-Windows-MSVC-Setup-${{ env.VERSION }}.exe
-            PineconeMC-macOS-${{ env.VERSION }}.zip
-            PineconeMC-macOS-${{ env.VERSION }}.dmg
-            PineconeMC-${{ env.VERSION }}.tar.gz
+            ShanyraqMC-Linux-x86_64.AppImage
+            ShanyraqMC-Linux-x86_64.AppImage.zsync
+            ShanyraqMC-Linux-aarch64.AppImage
+            ShanyraqMC-Linux-aarch64.AppImage.zsync
+            ShanyraqMC-Linux-Qt6-Portable-${{ env.VERSION }}.tar.gz
+            ShanyraqMC-Linux-aarch64-Qt6-Portable-${{ env.VERSION }}.tar.gz
+            ShanyraqMC-Windows-MinGW-w64-${{ env.VERSION }}.zip
+            ShanyraqMC-Windows-MinGW-w64-Portable-${{ env.VERSION }}.zip
+            ShanyraqMC-Windows-MinGW-w64-Setup-${{ env.VERSION }}.exe
+            ShanyraqMC-Windows-MinGW-arm64-${{ env.VERSION }}.zip
+            ShanyraqMC-Windows-MinGW-arm64-Portable-${{ env.VERSION }}.zip
+            ShanyraqMC-Windows-MinGW-arm64-Setup-${{ env.VERSION }}.exe
+            ShanyraqMC-Windows-MSVC-arm64-${{ env.VERSION }}.zip
+            ShanyraqMC-Windows-MSVC-arm64-Portable-${{ env.VERSION }}.zip
+            ShanyraqMC-Windows-MSVC-arm64-Setup-${{ env.VERSION }}.exe
+            ShanyraqMC-Windows-MSVC-${{ env.VERSION }}.zip
+            ShanyraqMC-Windows-MSVC-Portable-${{ env.VERSION }}.zip
+            ShanyraqMC-Windows-MSVC-Setup-${{ env.VERSION }}.exe
+            ShanyraqMC-macOS-${{ env.VERSION }}.zip
+            ShanyraqMC-macOS-${{ env.VERSION }}.dmg
+            ShanyraqMC-${{ env.VERSION }}.tar.gz

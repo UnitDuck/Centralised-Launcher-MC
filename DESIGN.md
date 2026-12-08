@@ -1,4 +1,4 @@
-# CentralisedMC
+# ShanyraqMC
 
 Design recorded on 26 November 2026. This document captures the first-release requirements, the proposed implementation, and the checks that will decide whether the launcher is ready for the friend group.
 
@@ -17,12 +17,12 @@ Install the launcher inside the current user's home or profile directory by defa
 
 | Platform | Default app location | Default data location |
 | --- | --- | --- |
-| Windows | `%LOCALAPPDATA%\Programs\CentralisedMC` | `%LOCALAPPDATA%\CentralisedLauncher` |
-| macOS | `~/Applications/CentralisedLauncher.app` | `~/Library/Application Support/CentralisedLauncher` |
+| Windows | `%LOCALAPPDATA%\Programs\ShanyraqMC` | `%LOCALAPPDATA%\CentralisedLauncher` |
+| macOS | `~/Applications/ShanyraqMC.app` | `~/Library/Application Support/CentralisedLauncher` |
 
 Use the dedicated data location for settings, instances and their game directories, downloads and caches, launcher-managed Java runtimes, logs, and backups. The app identifier is `io.github.unitduck.CentralisedLauncher`. Use that same identifier for the credential-store service when implementing pack publishing and subscriptions. First launch, upgrades, and uninstall must leave existing Minecraft and launcher directories alone. Verify this with an existing installation on both platforms. The macOS setup should create `~/Applications` if it does not exist.
 
-On macOS, open `CentralisedLauncher.pkg` from the disk image. The package targets the current user's home directory. On Windows, the installer places the Visual C++ runtime DLLs alongside the app and adds **CentralisedMC** to the current user's Start menu so it can be found with **Windows+Q**. If an earlier Windows baseline already has a `centralisedlauncher.cfg` in `%APPDATA%\CentralisedLauncher`, the launcher continues using that profile until a local data folder exists. Portable installs and explicit data-directory overrides remain available.
+On macOS, open `ShanyraqMC.pkg` from the disk image. The package targets the current user's home directory. On Windows, the installer places the Visual C++ runtime DLLs alongside the app and adds **ShanyraqMC** to the current user's Start menu so it can be found with **Windows+Q**. If an earlier Windows baseline already has a `centralisedlauncher.cfg` in `%APPDATA%\CentralisedLauncher`, the launcher continues using that profile until a local data folder exists. Portable installs and explicit data-directory overrides remain available.
 
 ## Player experience
 
@@ -128,7 +128,7 @@ If an update fails, **Retry** checks again. **Play installed version** is availa
 
 ## Backup and rollback
 
-In **Edit → Export Preview → Pack history**, select **Mark working** after testing the current revision. CentralisedMC verifies the signed GitHub record, checks and decrypts its asset, then saves the signed record and an encrypted copy under the admin instance's `pack-history` directory. Keep the original generation's read key in the system credential store or in the private recovery backup. A later publish leaves the confirmed working selection in place.
+In **Edit → Export Preview → Pack history**, select **Mark working** after testing the current revision. ShanyraqMC verifies the signed GitHub record, checks and decrypts its asset, then saves the signed record and an encrypted copy under the admin instance's `pack-history` directory. Keep the original generation's read key in the system credential store or in the private recovery backup. A later publish leaves the confirmed working selection in place.
 
 **Open backup instance** installs that snapshot into a separate editable instance. It fetches pinned downloads through the normal importer. **Restore backup for everyone** reuses the saved bundled files and pinned references, records the original revision in `restoredFrom`, and publishes a higher revision under the active key. Use **Mark working** again if you want to confirm the newly published revision.
 

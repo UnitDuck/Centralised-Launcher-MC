@@ -25,15 +25,15 @@ body:
     - Other
 - type: textarea
   attributes:
-    label: Version of PineconeMC
-    description: The version of PineconeMC used in the bug report.
-    placeholder: PineconeMC 10.0.6
+    label: Version of ShanyraqMC
+    description: The version of ShanyraqMC used in the bug report.
+    placeholder: ShanyraqMC 10.0.6
   validations:
     required: true
 - type: textarea
   attributes:
     label: Version of Qt
-    description: The version of Qt used in the bug report. You can find it in Help -> About PineconeMC -> About Qt.
+    description: The version of Qt used in the bug report. You can find it in Help -> About ShanyraqMC -> About Qt.
     placeholder: Qt 6.3.0
   validations:
     required: true

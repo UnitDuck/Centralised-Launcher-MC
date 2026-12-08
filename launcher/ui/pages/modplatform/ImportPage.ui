@@ -40,7 +40,7 @@
      <item>
       <widget class="QLabel" name="centralisedPackLabel">
        <property name="text">
-        <string>- CentralisedMC packs (.clpack, local files only)</string>
+        <string>- ShanyraqMC packs (.clpack, local files only)</string>
        </property>
        <property name="alignment">
         <set>Qt::AlignCenter</set>

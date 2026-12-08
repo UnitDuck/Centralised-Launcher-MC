@@ -1,5 +1,5 @@
 name: Package for Windows
-description: Create a Windows package for CentralisedMC
+description: Create a Windows package for ShanyraqMC
 
 inputs:
   version:
@@ -138,7 +138,7 @@ runs:
         certificate-profile-name: PineconeMC
 
         files: |
-          ${{ github.workspace }}\CentralisedMC-Setup.exe
+          ${{ github.workspace }}\ShanyraqMC-Setup.exe
 
         # recommended in https://github.com/Azure/artifact-signing-action#timestamping-1
         timestamp-rfc3161: 'http://timestamp.acs.microsoft.com'
@@ -159,17 +159,17 @@ runs:
     - name: Upload binary zip
       uses: actions/upload-artifact@v7
       with:
-        name: CentralisedMC-${{ inputs.artifact-name }}-${{ inputs.version }}-${{ inputs.build-type }}
+        name: ShanyraqMC-${{ inputs.artifact-name }}-${{ inputs.version }}-${{ inputs.build-type }}
         path: install/**
 
     - name: Upload portable zip
       uses: actions/upload-artifact@v7
       with:
-        name: CentralisedMC-${{ inputs.artifact-name }}-Portable-${{ inputs.version }}-${{ inputs.build-type }}
+        name: ShanyraqMC-${{ inputs.artifact-name }}-Portable-${{ inputs.version }}-${{ inputs.build-type }}
         path: install-portable/**
 
     - name: Upload installer
       uses: actions/upload-artifact@v7
       with:
-        name: CentralisedMC-${{ inputs.artifact-name }}-Setup-${{ inputs.version }}-${{ inputs.build-type }}
-        path: CentralisedMC-Setup.exe
+        name: ShanyraqMC-${{ inputs.artifact-name }}-Setup-${{ inputs.version }}-${{ inputs.build-type }}
+        path: ShanyraqMC-Setup.exe

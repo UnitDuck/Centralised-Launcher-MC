@@ -100,7 +100,7 @@ Response exchange(QNetworkAccessManager& network,
     request.setAttribute(QNetworkRequest::AuthenticationReuseAttribute, QNetworkRequest::Manual);
     request.setAttribute(QNetworkRequest::CookieLoadControlAttribute, QNetworkRequest::Manual);
     request.setAttribute(QNetworkRequest::CookieSaveControlAttribute, QNetworkRequest::Manual);
-    request.setHeader(QNetworkRequest::UserAgentHeader, "CentralisedMC");
+    request.setHeader(QNetworkRequest::UserAgentHeader, "ShanyraqMC");
     request.setRawHeader("Cache-Control", "no-cache");
     request.setRawHeader("Accept", download ? "application/octet-stream" : "application/vnd.github+json");
     if (url.host() == "api.github.com" || url.host() == "uploads.github.com") {
@@ -825,11 +825,11 @@ Preview previewWithNetwork(QNetworkAccessManager& network, const QString& code)
         --end;
     const auto input = QStringView(code).mid(start, end - start);
     if (input.size() > 1024 || !input.startsWith(u"CL1."))
-        return failure(QObject::tr("Enter a valid CentralisedMC invite code."));
+        return failure(QObject::tr("Enter a valid ShanyraqMC invite code."));
     const auto invite = ManagedPack::parseProtocolObject(decode(input.mid(4).toString()));
     const auto readKey = decode(invite.value("readKey"));
     if (invite.size() != 7 || readKey.size() != 32)
-        return failure(QObject::tr("Enter a valid CentralisedMC invite code."));
+        return failure(QObject::tr("Enter a valid ShanyraqMC invite code."));
     auto state = invite;
     state.remove("readKey");
     return fetch(network, state, readKey);

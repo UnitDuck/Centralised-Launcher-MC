@@ -267,7 +267,7 @@ PackExportPreviewPage::PackExportPreviewPage(MinecraftInstance* instance) : m_in
                 QMessageBox::information(this, tr("Minecraft is running"), tr("Close Minecraft before copying this instance."));
                 return;
             }
-            const auto bundle = QFileDialog::getOpenFileName(this, tr("Choose a newer local bundle"), {}, tr("CentralisedMC pack (*.clpack)"));
+            const auto bundle = QFileDialog::getOpenFileName(this, tr("Choose a newer local bundle"), {}, tr("ShanyraqMC pack (*.clpack)"));
             if (bundle.isEmpty())
                 return;
             if (auto* editor = qobject_cast<InstanceWindow*>(window()); editor && !editor->saveAll())
@@ -632,7 +632,7 @@ void PackExportPreviewPage::saveSnapshot()
     if (!accepted)
         return;
     draft.insert("changelog", changelog);
-    auto path = QFileDialog::getSaveFileName(this, tr("Save Unencrypted Local Snapshot"), {}, tr("CentralisedMC pack (*.clpack)"));
+    auto path = QFileDialog::getSaveFileName(this, tr("Save Unencrypted Local Snapshot"), {}, tr("ShanyraqMC pack (*.clpack)"));
     if (path.isEmpty())
         return;
     if (!path.endsWith(".clpack", Qt::CaseInsensitive))

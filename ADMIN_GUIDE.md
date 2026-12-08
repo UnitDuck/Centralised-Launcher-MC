@@ -1,4 +1,4 @@
-# Publishing packs with CentralisedMC
+# Publishing packs with ShanyraqMC
 
 ## Prepare and publish
 

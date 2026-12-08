@@ -148,8 +148,8 @@ msgid "Choose a newer local bundle"
 msgstr "Выберите более новую локальную сборку"
 
 msgctxt "PackExportPreviewPage"
-msgid "CentralisedMC pack (*.clpack)"
-msgstr "Сборка CentralisedMC (*.clpack)"
+msgid "ShanyraqMC pack (*.clpack)"
+msgstr "Сборка ShanyraqMC (*.clpack)"
 
 msgctxt "PackExportPreviewPage"
 msgid "%1 (updated)"
@@ -1052,8 +1052,8 @@ msgid "The pack manifest does not match the signed release."
 msgstr "Манифест сборки не соответствует подписанному релизу."
 
 msgctxt "QObject"
-msgid "Enter a valid CentralisedMC invite code."
-msgstr "Введите действительный код приглашения CentralisedMC."
+msgid "Enter a valid ShanyraqMC invite code."
+msgstr "Введите действительный код приглашения ShanyraqMC."
 
 msgctxt "QObject"
 msgid "Select a newer local bundle for this pack."
@@ -1312,16 +1312,16 @@ msgid "Supported files"
 msgstr "Поддерживаемые файлы"
 
 msgctxt "ImportPage"
-msgid "CentralisedMC local pack"
-msgstr "Локальная сборка CentralisedMC"
+msgid "ShanyraqMC local pack"
+msgstr "Локальная сборка ShanyraqMC"
 
 msgctxt "ImportPage"
 msgid "Supported pack formats"
 msgstr "Поддерживаемые форматы сборок"
 
 msgctxt "ImportPage"
-msgid "- CentralisedMC packs (.clpack, local files only)"
-msgstr "- Сборки CentralisedMC (.clpack, только локальные файлы)"
+msgid "- ShanyraqMC packs (.clpack, local files only)"
+msgstr "- Сборки ShanyraqMC (.clpack, только локальные файлы)"
 
 msgctxt "JavaSettingsWidget"
 msgid "Memory · Pack recommends %1 MiB"

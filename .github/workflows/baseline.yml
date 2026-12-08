@@ -60,8 +60,8 @@ jobs:
           if (-not $launcher) {
             throw 'Missing the Windows launcher executable.'
           }
-          if ($launcher.VersionInfo.ProductName -ne 'CentralisedMC') {
-            throw 'The Windows launcher must identify itself as CentralisedMC.'
+          if ($launcher.VersionInfo.ProductName -ne 'ShanyraqMC') {
+            throw 'The Windows launcher must identify itself as ShanyraqMC.'
           }
       - name: Verify macOS bundle
         if: runner.os == 'macOS'
@@ -71,3 +71,10 @@ jobs:
           printf '%s\n' "$architectures" | grep -w x86_64
           printf '%s\n' "$architectures" | grep -w arm64
           test "$(/usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' "$bundle/Info.plist")" = io.github.unitduck.CentralisedLauncher
+      - name: Package ShanyraqMC for macOS
+        if: runner.os == 'macOS'
+        uses: ./.github/actions/package/macos
+        with:
+          version: ${{ github.sha }}
+          build-type: Release
+          artifact-name: macOS-universal

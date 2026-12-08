@@ -220,7 +220,7 @@ void ImportPage::on_modpackBtn_clicked()
     filter += ";;" + zip.filterString();
     //: Option for filtering for *.mrpack files when importing
     filter += ";;" + tr("Modrinth pack") + " (*.mrpack)";
-    filter += ";;" + tr("CentralisedMC local pack") + " (*.clpack)";
+    filter += ";;" + tr("ShanyraqMC local pack") + " (*.clpack)";
     const QUrl url = QFileDialog::getOpenFileUrl(this, tr("Choose modpack"), modpackUrl(), filter);
     if (url.isValid()) {
         if (url.isLocalFile()) {
