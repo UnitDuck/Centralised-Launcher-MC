@@ -25,7 +25,10 @@
         "zstd"
       ]
     },
-    "openssl",
+    {
+      "name": "openssl",
+      "platform": "!osx"
+    },
     "tomlplusplus",
     "zlib"
   ]
