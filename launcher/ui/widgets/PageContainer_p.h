@@ -53,7 +53,7 @@ class PageModel : public QAbstractListModel {
         return index.isValid() && pageAt(index.row()) ? QAbstractListModel::flags(index) : Qt::NoItemFlags;
     }
 
-    QVariant data(const QModelIndex& index, int role = Qt::DisplayRole) const
+    QVariant data(const QModelIndex& index, int role = Qt::DisplayRole) const override
     {
         if (!index.isValid())
             return {};

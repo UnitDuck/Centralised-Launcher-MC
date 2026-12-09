@@ -2,7 +2,7 @@ name: Baseline builds
 
 on:
   push:
-    branches: [codex/import-pineconemc]
+    branches: [codex/import-pineconemc, codex/package-macos]
   pull_request:
     branches: [main]
   workflow_dispatch:
@@ -37,23 +37,28 @@ jobs:
       MACOSX_DEPLOYMENT_TARGET: ${{ matrix.deployment-target }}
     steps:
       - uses: actions/checkout@v6
+        if: github.ref_name != 'codex/package-macos' || runner.os == 'macOS'
         with:
           persist-credentials: false
           submodules: true
       - uses: ./.github/actions/setup-dependencies
+        if: github.ref_name != 'codex/package-macos' || runner.os == 'macOS'
         with:
           build-type: Release
           artifact-name: ${{ matrix.platform }}
           vcvars-arch: ${{ matrix.vcvars }}
           qt-version: ${{ matrix.qt }}
       - name: Configure
+        if: github.ref_name != 'codex/package-macos' || runner.os == 'macOS'
         run: cmake --preset ${{ matrix.preset }} -DBUILD_TESTING=OFF -DENABLE_LTO=OFF
       - name: Build
+        if: github.ref_name != 'codex/package-macos' || runner.os == 'macOS'
         run: cmake --build --preset ${{ matrix.preset }} --config Release --parallel 3
       - name: Stage the build
+        if: github.ref_name != 'codex/package-macos' || runner.os == 'macOS'
         run: cmake --install build --config Release
       - name: Verify Windows executable
-        if: runner.os == 'Windows'
+        if: runner.os == 'Windows' && github.ref_name != 'codex/package-macos'
         shell: pwsh
         run: |
           $launcher = Get-Item install/centralisedlauncher.exe -ErrorAction SilentlyContinue
