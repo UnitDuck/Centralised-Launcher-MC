@@ -187,24 +187,32 @@ void useDownloadMetadata(PreviewFile& file, const Resource& resource)
     file.sourceHashFormat = metadata->hash_format;
 }
 
-void reviewCurseForgeFiles(QList<PreviewFile>& files, const QByteArray& response)
+void reviewCurseForgeFiles(QList<PreviewFile>& files, const QByteArray& projectResponse, const QByteArray& fileResponse)
 {
-    const auto data = QJsonDocument::fromJson(response).object().value("data");
-    QHash<qint64, QJsonObject> byId;
-    for (const auto& value : data.toArray()) {
-        const auto file = value.toObject();
-        byId.insert(file.value("id").toInteger(), file);
-    }
+    const auto projects = QJsonDocument::fromJson(projectResponse).object().value("data");
+    const auto versions = QJsonDocument::fromJson(fileResponse).object().value("data");
+    const auto byId = [](const QJsonArray& values) {
+        QHash<qint64, QJsonObject> records;
+        for (const auto& value : values) {
+            const auto record = value.toObject();
+            records.insert(record.value("id").toInteger(), record);
+        }
+        return records;
+    };
+    const auto projectById = byId(projects.toArray());
+    const auto versionById = byId(versions.toArray());
     for (auto& entry : files) {
         if (entry.curseForgeFile <= 0 || !entry.issue.isEmpty())
             continue;
-        if (!data.isArray()) {
+        if (!projects.isArray() || !versions.isArray()) {
             entry.issue = PackExportPreviewPage::tr("Could not verify CurseForge access. Check the connection and API key, then refresh the preview.");
             continue;
         }
-        const auto file = byId.value(entry.curseForgeFile);
+        const auto project = projectById.value(entry.curseForgeProject);
+        const auto file = versionById.value(entry.curseForgeFile);
         const auto url = file.value("downloadUrl").toString();
-        if (file.isEmpty() || (file.value("isAvailable").isBool() && !file.value("isAvailable").toBool()) || url.isEmpty()) {
+        if (project.isEmpty() || !project.value("allowModDistribution").toBool(true) || file.isEmpty() ||
+            !file.value("isAvailable").toBool(true) || url.isEmpty()) {
             entry.inaccessible = true;
             entry.issue = PackExportPreviewPage::tr("CurseForge did not provide a download for third-party launchers.");
             continue;
@@ -660,28 +668,38 @@ void PackExportPreviewPage::refreshPreview()
                 refreshPreview();
         }
     });
+    QStringList curseForgeProjectIds;
     QStringList curseForgeFileIds;
     for (const auto& file : files) {
-        if (file.curseForgeFile > 0 && file.issue.isEmpty())
+        if (file.curseForgeFile > 0 && file.issue.isEmpty()) {
+            curseForgeProjectIds.append(QString::number(file.curseForgeProject));
             curseForgeFileIds.append(QString::number(file.curseForgeFile));
+        }
     }
+    curseForgeProjectIds.removeDuplicates();
     curseForgeFileIds.removeDuplicates();
     if (curseForgeFileIds.isEmpty()) {
         watcher->setFuture(QtConcurrent::run(fingerprintFiles, root, files));
         return;
     }
     if (!(APPLICATION->capabilities() & Application::SupportsFlame)) {
-        reviewCurseForgeFiles(files, {});
+        reviewCurseForgeFiles(files, {}, {});
         watcher->setFuture(QtConcurrent::run(fingerprintFiles, root, files));
         return;
     }
-    auto [job, response] = FlameAPI().getFiles(curseForgeFileIds);
-    static_cast<NetJob*>(job.get())->setAskRetry(false);
-    connect(job.get(), &Task::finished, watcher, [watcher, root, files, job, response]() mutable {
-        reviewCurseForgeFiles(files, job->wasSuccessful() ? *response : QByteArray{});
+    auto [projectJob, projectResponse] = FlameAPI().getProjects(curseForgeProjectIds);
+    auto [fileJob, fileResponse] = FlameAPI().getFiles(curseForgeFileIds);
+    static_cast<NetJob*>(projectJob.get())->setAskRetry(false);
+    static_cast<NetJob*>(fileJob.get())->setAskRetry(false);
+    auto review = makeShared<ConcurrentTask>("Review CurseForge downloads");
+    review->addTask(projectJob);
+    review->addTask(fileJob);
+    connect(review.get(), &Task::finished, watcher, [watcher, root, files, review, projectJob, fileJob, projectResponse, fileResponse]() mutable {
+        reviewCurseForgeFiles(files, projectJob->wasSuccessful() ? *projectResponse : QByteArray{},
+                             fileJob->wasSuccessful() ? *fileResponse : QByteArray{});
         watcher->setFuture(QtConcurrent::run(fingerprintFiles, root, std::move(files)));
     });
-    job->start();
+    review->start();
 }
 
 void PackExportPreviewPage::saveSnapshot()
