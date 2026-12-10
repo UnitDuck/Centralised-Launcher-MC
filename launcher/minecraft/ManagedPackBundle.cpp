@@ -81,16 +81,28 @@ bool validServer(const QString& address)
     return true;
 }
 
+static bool safeDownloadUrl(const QUrl& url)
+{
+    return url.isValid() && url.scheme() == "https" && url.userInfo().isEmpty() &&
+           !url.hasQuery() && !url.hasFragment() && url.port(443) == 443;
+}
+
 bool supportedDownload(const QUrl& url, const QString& path)
 {
-    if (!url.isValid() || url.scheme() != "https" || !url.userInfo().isEmpty() ||
-        url.hasQuery() || url.hasFragment() || url.port(443) != 443)
+    if (!safeDownloadUrl(url))
         return false;
     if (url.host() == "cdn.modrinth.com")
         return url.path().startsWith("/data/");
     static const QRegularExpression curseForgePath(R"(\A/files/[0-9]+/[0-9]+/[^/]+\z)");
     return validPath(path) && !path.startsWith("config/") && url.host() == BuildConfig.FLAME_DOWNLOAD_HOST &&
            curseForgePath.match(url.path(QUrl::FullyDecoded)).hasMatch() && url.fileName() == path.section('/', -1);
+}
+
+bool supportedDownloadRedirect(const QUrl& source, const QUrl& target, const QString& path)
+{
+    return source.host() == BuildConfig.FLAME_DOWNLOAD_HOST && supportedDownload(source, path) &&
+           target.host() == "mediafilez.forgecdn.net" && safeDownloadUrl(target) &&
+           target.path(QUrl::FullyDecoded) == source.path(QUrl::FullyDecoded);
 }
 
 namespace {

@@ -135,7 +135,12 @@ void LocalPackImportTask::downloadNext()
 
     m_hash.reset();
     m_bytes = 0;
-    QNetworkRequest request(entry.url);
+    requestDownload(entry.url);
+}
+
+void LocalPackImportTask::requestDownload(const QUrl& url)
+{
+    QNetworkRequest request(url);
     for (const auto& header : Net::ApiHeaderProxy().headers(request))
         request.setRawHeader(header.headerName, header.headerValue);
     request.setAttribute(QNetworkRequest::RedirectPolicyAttribute, QNetworkRequest::ManualRedirectPolicy);
@@ -147,21 +152,29 @@ void LocalPackImportTask::downloadNext()
     m_reply->setReadBufferSize(64 * 1024);
     QTimer::singleShot(300'000, m_reply, &QNetworkReply::abort);
     connect(m_reply, &QNetworkReply::readyRead, this, [this] {
-        if (!readDownload())
+        if (m_reply->attribute(QNetworkRequest::HttpStatusCodeAttribute).toInt() == 200 && !readDownload())
             m_reply->abort();
     });
     connect(m_reply, &QNetworkReply::finished, this, [this] {
         const auto& expected = m_pack.downloads.at(m_downloadIndex);
         const auto status = m_reply->attribute(QNetworkRequest::HttpStatusCodeAttribute).toInt();
+        const auto target = m_reply->url().resolved(m_reply->attribute(QNetworkRequest::RedirectionTargetAttribute).toUrl());
+        if (!m_stopped && m_reply->error() == QNetworkReply::NoError && status >= 300 && status < 400 &&
+            ManagedPack::supportedDownloadRedirect(m_reply->url(), target, expected.path)) {
+            m_reply->deleteLater();
+            requestDownload(target);
+            return;
+        }
         const bool verified = !m_stopped && m_reply->error() == QNetworkReply::NoError &&
                               status == 200 &&
                               readDownload() && m_bytes == expected.size && m_hash.result() == expected.sha256 && m_file->commit();
         m_file.reset();
+        const bool curseForgeKeyRejected = status == 401 && m_reply->url().host() == BuildConfig.FLAME_DOWNLOAD_HOST;
         m_reply->deleteLater();
         m_reply = nullptr;
         if (m_stopped) {
             emitAborted();
-        } else if (status == 401 && expected.url.host() == BuildConfig.FLAME_DOWNLOAD_HOST) {
+        } else if (curseForgeKeyRejected) {
             emitFailed(tr("CurseForge requires a valid API key. Check the CurseForge key in Launcher Settings → APIs."));
         } else if (!verified) {
             emitFailed(tr("A pinned pack download failed or did not match its declared size and SHA-256."));

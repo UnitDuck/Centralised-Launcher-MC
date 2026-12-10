@@ -489,6 +489,14 @@ class PackPublisherTest : public QObject {
         QVERIFY(!ManagedPack::validPath("shaderpacks/Lighting.jar"));
         QVERIFY(!ManagedPack::supportedDownload(QUrl(downloads.value("shaderpacks/Lighting.zip")), "mods/Lighting.jar"));
         QVERIFY(!ManagedPack::supportedDownload(QUrl(downloads.value("mods/Allowed.jar")), "config/Allowed.jar"));
+        const QUrl edge("https://edge.forgecdn.net/files/1234/57/Allowed+Name.jar");
+        const QUrl media("https://mediafilez.forgecdn.net/files/1234/57/Allowed%2BName.jar");
+        QVERIFY(ManagedPack::supportedDownloadRedirect(edge, media, "mods/Allowed+Name.jar"));
+        QVERIFY(!ManagedPack::supportedDownloadRedirect(edge, media, "config/Allowed+Name.jar"));
+        QVERIFY(!ManagedPack::supportedDownloadRedirect(media, media, "mods/Allowed+Name.jar"));
+        QVERIFY(!ManagedPack::supportedDownloadRedirect(edge, QUrl("https://mediafilez.forgecdn.net/files/1234/58/Allowed+Name.jar"), "mods/Allowed+Name.jar"));
+        QVERIFY(!ManagedPack::supportedDownloadRedirect(edge, QUrl("https://example.org/files/1234/57/Allowed+Name.jar"), "mods/Allowed+Name.jar"));
+        QVERIFY(!ManagedPack::supportedDownloadRedirect(edge, QUrl("https://mediafilez.forgecdn.net/files/1234/57/Allowed+Name.jar?q=1"), "mods/Allowed+Name.jar"));
         QVERIFY(!ManagedPack::supportedDownload(QUrl("https://edge.forgecdn.net/files/1234/56/Lighting.zip?api-key=fixture"), "shaderpacks/Lighting.zip"));
         QVERIFY(!ManagedPack::supportedDownload(QUrl("https://edge.forgecdn.net/files/1234/56/Other.zip"), "shaderpacks/Lighting.zip"));
     }

@@ -33,6 +33,7 @@ bool validPath(const QString& path);
 bool validServer(const QString& address);
 bool isVisualPackPath(const QString& path);
 bool supportedDownload(const QUrl& url, const QString& path);
+bool supportedDownloadRedirect(const QUrl& source, const QUrl& target, const QString& path);
 QJsonObject parseProtocolObject(const QByteArray& bytes);
 Bundle prepareBundle(const QString& archivePath, const QString& payloadPath);
 QString buildSnapshot(const QString& gameRoot, const QJsonObject& manifest, const QString& destination);

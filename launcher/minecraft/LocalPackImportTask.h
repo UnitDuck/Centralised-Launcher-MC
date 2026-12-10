@@ -27,6 +27,7 @@ class LocalPackImportTask : public InstanceTask {
 
    private:
     void downloadNext();
+    void requestDownload(const QUrl& url);
     bool readDownload();
     void createInstance();
     void createUpdatedCopy();
