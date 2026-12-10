@@ -694,9 +694,11 @@ void PackExportPreviewPage::refreshPreview()
     auto review = makeShared<ConcurrentTask>("Review CurseForge downloads");
     review->addTask(projectJob);
     review->addTask(fileJob);
-    connect(review.get(), &Task::finished, watcher, [watcher, root, files, review, projectJob, fileJob, projectResponse, fileResponse]() mutable {
-        reviewCurseForgeFiles(files, projectJob->wasSuccessful() ? *projectResponse : QByteArray{},
-                             fileJob->wasSuccessful() ? *fileResponse : QByteArray{});
+    connect(review.get(), &Task::finished, watcher, [watcher, root, files, review, projectResponse, fileResponse]() mutable {
+        if (review->wasSuccessful())
+            reviewCurseForgeFiles(files, *projectResponse, *fileResponse);
+        else
+            reviewCurseForgeFiles(files, {}, {});
         watcher->setFuture(QtConcurrent::run(fingerprintFiles, root, std::move(files)));
     });
     review->start();
