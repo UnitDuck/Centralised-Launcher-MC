@@ -12,6 +12,7 @@
 #include <QFileDialog>
 #include <QFormLayout>
 #include <QFutureWatcher>
+#include <QHash>
 #include <QHeaderView>
 #include <QInputDialog>
 #include <QJsonArray>
@@ -47,6 +48,8 @@
 #include "minecraft/mod/ShaderPackFolderModel.h"
 #include "minecraft/mod/TexturePackFolderModel.h"
 #include "modplatform/helpers/HashUtils.h"
+#include "modplatform/flame/FlameAPI.h"
+#include "net/NetJob.h"
 #include "ui/pages/instance/ServersPage.h"
 #include "ui/InstanceWindow.h"
 #include "ui/dialogs/ProgressDialog.h"
@@ -156,6 +159,9 @@ struct PreviewFile {
     QString sourceHashFormat;
     QString sha256;
     qint64 size = 0;
+    qint64 curseForgeProject = 0;
+    qint64 curseForgeFile = 0;
+    bool inaccessible = false;
     bool config = false;
 };
 
@@ -169,12 +175,55 @@ void useDownloadMetadata(PreviewFile& file, const Resource& resource)
     const auto metadata = resource.metadata();
     if (!metadata || metadata->filename != resource.fileinfo().fileName())
         return;
-    if (metadata->provider != ModPlatform::ResourceProvider::MODRINTH &&
-        (metadata->provider != ModPlatform::ResourceProvider::FLAME || !ManagedPack::isVisualPackPath(file.path)))
+    if (metadata->provider == ModPlatform::ResourceProvider::FLAME) {
+        file.curseForgeProject = metadata->project_id.toLongLong();
+        file.curseForgeFile = metadata->file_id.toLongLong();
+        return;
+    }
+    if (metadata->provider != ModPlatform::ResourceProvider::MODRINTH)
         return;
     file.url = metadata->url;
     file.sourceHash = metadata->hash;
     file.sourceHashFormat = metadata->hash_format;
+}
+
+void reviewCurseForgeFiles(QList<PreviewFile>& files, const QByteArray& response)
+{
+    const auto data = QJsonDocument::fromJson(response).object().value("data");
+    QHash<qint64, QJsonObject> byId;
+    for (const auto& value : data.toArray()) {
+        const auto file = value.toObject();
+        byId.insert(file.value("id").toInteger(), file);
+    }
+    for (auto& entry : files) {
+        if (entry.curseForgeFile <= 0 || !entry.issue.isEmpty())
+            continue;
+        if (!data.isArray()) {
+            entry.issue = PackExportPreviewPage::tr("Could not verify CurseForge access. Check the connection and API key, then refresh the preview.");
+            continue;
+        }
+        const auto file = byId.value(entry.curseForgeFile);
+        const auto url = file.value("downloadUrl").toString();
+        if (file.isEmpty() || (file.value("isAvailable").isBool() && !file.value("isAvailable").toBool()) || url.isEmpty()) {
+            entry.inaccessible = true;
+            entry.issue = PackExportPreviewPage::tr("CurseForge did not provide a download for third-party launchers.");
+            continue;
+        }
+        if (entry.curseForgeProject <= 0 || file.value("modId").toInteger() != entry.curseForgeProject)
+            continue;
+
+        // Use the URL and hash returned for this file. A missing URL is never reconstructed.
+        entry.url = QUrl(url, QUrl::StrictMode);
+        const auto hashes = file.value("hashes").toArray();
+        for (const auto& value : hashes) {
+            const auto hash = value.toObject();
+            if (hash.value("algo").toInt() == 1) {
+                entry.sourceHash = hash.value("value").toString();
+                entry.sourceHashFormat = "sha1";
+                break;
+            }
+        }
+    }
 }
 
 QList<PreviewFile> fingerprintFiles(QDir root, QList<PreviewFile> files)
@@ -575,7 +624,8 @@ void PackExportPreviewPage::refreshPreview()
             const auto old = oldFiles.take(file.path.toLower());
             if (!file.issue.isEmpty()) {
                 ++blocked;
-                append(file.path, tr("Needs review"), file.description.isEmpty() ? file.issue : file.issue + " · " + file.description);
+                append(file.path, file.inaccessible ? tr("Cannot be accessed") : tr("Needs review"),
+                       file.description.isEmpty() ? file.issue : file.issue + " · " + file.description);
                 continue;
             }
             const auto source = old.value("source").toObject();
@@ -610,7 +660,28 @@ void PackExportPreviewPage::refreshPreview()
                 refreshPreview();
         }
     });
-    watcher->setFuture(QtConcurrent::run(fingerprintFiles, root, files));
+    QStringList curseForgeFileIds;
+    for (const auto& file : files) {
+        if (file.curseForgeFile > 0 && file.issue.isEmpty())
+            curseForgeFileIds.append(QString::number(file.curseForgeFile));
+    }
+    curseForgeFileIds.removeDuplicates();
+    if (curseForgeFileIds.isEmpty()) {
+        watcher->setFuture(QtConcurrent::run(fingerprintFiles, root, files));
+        return;
+    }
+    if (!(APPLICATION->capabilities() & Application::SupportsFlame)) {
+        reviewCurseForgeFiles(files, {});
+        watcher->setFuture(QtConcurrent::run(fingerprintFiles, root, files));
+        return;
+    }
+    auto [job, response] = FlameAPI().getFiles(curseForgeFileIds);
+    static_cast<NetJob*>(job.get())->setAskRetry(false);
+    connect(job.get(), &Task::finished, watcher, [watcher, root, files, job, response]() mutable {
+        reviewCurseForgeFiles(files, job->wasSuccessful() ? *response : QByteArray{});
+        watcher->setFuture(QtConcurrent::run(fingerprintFiles, root, std::move(files)));
+    });
+    job->start();
 }
 
 void PackExportPreviewPage::saveSnapshot()

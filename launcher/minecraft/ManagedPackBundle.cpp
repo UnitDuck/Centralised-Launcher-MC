@@ -89,7 +89,7 @@ bool supportedDownload(const QUrl& url, const QString& path)
     if (url.host() == "cdn.modrinth.com")
         return url.path().startsWith("/data/");
     static const QRegularExpression curseForgePath(R"(\A/files/[0-9]+/[0-9]+/[^/]+\z)");
-    return isVisualPackPath(path) && url.host() == BuildConfig.FLAME_DOWNLOAD_HOST &&
+    return validPath(path) && !path.startsWith("config/") && url.host() == BuildConfig.FLAME_DOWNLOAD_HOST &&
            curseForgePath.match(url.path(QUrl::FullyDecoded)).hasMatch() && url.fileName() == path.section('/', -1);
 }
 

@@ -300,6 +300,18 @@ msgid "Pinned %1 download · %2"
 msgstr "Зафиксированная загрузка с %1 · %2"
 
 msgctxt "PackExportPreviewPage"
+msgid "Cannot be accessed"
+msgstr "Нет доступа"
+
+msgctxt "PackExportPreviewPage"
+msgid "CurseForge did not provide a download for third-party launchers."
+msgstr "CurseForge не предоставил ссылку для скачивания через сторонние лаунчеры."
+
+msgctxt "PackExportPreviewPage"
+msgid "Could not verify CurseForge access. Check the connection and API key, then refresh the preview."
+msgstr "Не удалось проверить доступ через CurseForge. Проверьте подключение и ключ API, затем обновите предпросмотр."
+
+msgctxt "PackExportPreviewPage"
 msgid "No verified download. Reinstall this pack from Modrinth or CurseForge."
 msgstr "Нет проверенного источника загрузки. Переустановите этот пакет с Modrinth или CurseForge."
 

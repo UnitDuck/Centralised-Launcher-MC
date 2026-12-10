@@ -62,7 +62,7 @@ Local `.clpack` imports write `local-pack.json` beside `instance.cfg`. It record
 
 ## Fixture
 
-For a local install, choose **Add Instance → Import** and select a `.clpack` file. This is the plaintext ZIP described in **Manifest and ZIP**. Use a bundle from someone you trust. The local installer checks the manifest, paths, limits and SHA-256 hashes. Pinned downloads use HTTPS on the Modrinth CDN or, for visual packs, the CurseForge CDN's direct file URL. The launcher uses its configured CurseForge API key as a request header. Manifest URLs cannot carry credentials or query parameters, and pinned downloads do not follow redirects. The standard instance creation flow prepares Minecraft and Fabric, and the normal first-launch flow selects Java.
+For a local install, choose **Add Instance → Import** and select a `.clpack` file. This is the plaintext ZIP described in **Manifest and ZIP**. Use a bundle from someone you trust. The local installer checks the manifest, paths, limits and SHA-256 hashes. Pinned downloads use HTTPS on the Modrinth CDN or the CurseForge CDN's direct file URL for mods and visual packs. The launcher uses its configured CurseForge API key as a request header. Manifest URLs cannot carry credentials or query parameters, and pinned downloads do not follow redirects. The standard instance creation flow prepares Minecraft and Fabric, and the normal first-launch flow selects Java.
 
 To build a local fixture, ZIP `manifest.json` and `files/` from the fixture directory at the archive root. Include regular file entries only, including `files/config/managed-smoke.properties`. Use the `.clpack` extension. The Fabric API JAR is downloaded at import time.
 

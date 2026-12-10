@@ -461,6 +461,7 @@ class PackPublisherTest : public QObject {
         QVERIFY(!fixture.isEmpty());
         auto manifest = QJsonDocument::fromJson(read(fixture)).object();
         const QMap<QString, QString> downloads{
+            { "mods/Allowed.jar", "https://edge.forgecdn.net/files/1234/57/Allowed.jar" },
             { "resourcepacks/Textures [HD].zip", "https://cdn.modrinth.com/data/demo/versions/one/Textures%20%5BHD%5D.zip" },
             { "shaderpacks/Lighting.zip", "https://edge.forgecdn.net/files/1234/56/Lighting.zip" },
             { "texturepacks/Legacy.zip", "https://cdn.modrinth.com/data/demo/versions/one/Legacy.zip" },
@@ -487,6 +488,7 @@ class PackPublisherTest : public QObject {
         QVERIFY(!ManagedPack::validPath("shaderpacks/NUL.zip"));
         QVERIFY(!ManagedPack::validPath("shaderpacks/Lighting.jar"));
         QVERIFY(!ManagedPack::supportedDownload(QUrl(downloads.value("shaderpacks/Lighting.zip")), "mods/Lighting.jar"));
+        QVERIFY(!ManagedPack::supportedDownload(QUrl(downloads.value("mods/Allowed.jar")), "config/Allowed.jar"));
         QVERIFY(!ManagedPack::supportedDownload(QUrl("https://edge.forgecdn.net/files/1234/56/Lighting.zip?api-key=fixture"), "shaderpacks/Lighting.zip"));
         QVERIFY(!ManagedPack::supportedDownload(QUrl("https://edge.forgecdn.net/files/1234/56/Other.zip"), "shaderpacks/Lighting.zip"));
     }
