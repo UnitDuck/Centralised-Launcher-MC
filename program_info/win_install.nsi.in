@@ -13,7 +13,7 @@ InstallDirRegKey HKCU "Software\@Launcher_CommonName@" "InstallDir"
 RequestExecutionLevel user
 OutFile "../@Launcher_DisplayName@-Setup.exe"
 
-!define MUI_ICON "../@Launcher_Branding_ICO@"
+!define MUI_ICON "${__FILEDIR__}/@Launcher_APP_BINARY_NAME@.ico"
 
 !define UNINST_KEY "Software\Microsoft\Windows\CurrentVersion\Uninstall\@Launcher_CommonName@"
 
