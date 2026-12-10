@@ -2,7 +2,7 @@ name: Baseline builds
 
 on:
   push:
-    branches: [codex/import-pineconemc, codex/package-macos]
+    branches: [codex/import-pineconemc, codex/package-macos, codex/package-release]
   pull_request:
     branches: [main]
   workflow_dispatch:
@@ -55,8 +55,15 @@ jobs:
         if: github.ref_name != 'codex/package-macos' || runner.os == 'macOS'
         run: cmake --build --preset ${{ matrix.preset }} --config Release --parallel 3
       - name: Stage the build
-        if: github.ref_name != 'codex/package-macos' || runner.os == 'macOS'
+        if: runner.os == 'macOS' || (github.ref_name != 'codex/package-macos' && github.ref_name != 'codex/package-release')
         run: cmake --install build --config Release
+      - name: Package ShanyraqMC for Windows
+        if: runner.os == 'Windows' && github.ref_name == 'codex/package-release'
+        uses: ./.github/actions/package/windows
+        with:
+          version: ${{ github.sha }}
+          build-type: Release
+          artifact-name: Windows-x64
       - name: Verify Windows executable
         if: runner.os == 'Windows' && github.ref_name != 'codex/package-macos'
         shell: pwsh
