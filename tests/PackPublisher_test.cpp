@@ -462,6 +462,7 @@ class PackPublisherTest : public QObject {
         auto manifest = QJsonDocument::fromJson(read(fixture)).object();
         const QMap<QString, QString> downloads{
             { "mods/Allowed.jar", "https://edge.forgecdn.net/files/1234/57/Allowed.jar" },
+            { "mods/Resourcify (26.3-fabric)-1.8.8.jar", "https://cdn.modrinth.com/data/RLzHAoZe/versions/jOSph1PB/Resourcify%20%2826.3-fabric%29-1.8.8.jar" },
             { "resourcepacks/Textures [HD].zip", "https://cdn.modrinth.com/data/demo/versions/one/Textures%20%5BHD%5D.zip" },
             { "shaderpacks/Lighting.zip", "https://edge.forgecdn.net/files/1234/56/Lighting.zip" },
             { "texturepacks/Legacy.zip", "https://cdn.modrinth.com/data/demo/versions/one/Legacy.zip" },
@@ -487,6 +488,9 @@ class PackPublisherTest : public QObject {
         QVERIFY(!ManagedPack::validPath("shaderpacks/../Lighting.zip"));
         QVERIFY(!ManagedPack::validPath("shaderpacks/NUL.zip"));
         QVERIFY(!ManagedPack::validPath("shaderpacks/Lighting.jar"));
+        QVERIFY(!ManagedPack::validPath("mods/../Resourcify (26.3-fabric)-1.8.8.jar"));
+        QVERIFY(!ManagedPack::validPath("mods/NUL.jar"));
+        QVERIFY(!ManagedPack::validPath("mods/Resourcify (26.3-fabric).zip"));
         QVERIFY(!ManagedPack::supportedDownload(QUrl(downloads.value("shaderpacks/Lighting.zip")), "mods/Lighting.jar"));
         QVERIFY(!ManagedPack::supportedDownload(QUrl(downloads.value("mods/Allowed.jar")), "config/Allowed.jar"));
         const QUrl edge("https://edge.forgecdn.net/files/1234/57/Allowed+Name.jar");

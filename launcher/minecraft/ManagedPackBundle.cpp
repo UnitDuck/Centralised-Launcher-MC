@@ -39,16 +39,16 @@ bool isVisualPackPath(const QString& path)
 bool validPath(const QString& path)
 {
     static const QRegularExpression segmentPattern(R"(\A[A-Za-z0-9_.+ -]{1,120}\z)");
-    static const QRegularExpression visualSegmentPattern(R"(\A[A-Za-z0-9_.+ ()\[\]!,&'-]{1,120}\z)");
+    static const QRegularExpression archiveSegmentPattern(R"(\A[A-Za-z0-9_.+ ()\[\]!,&'-]{1,120}\z)");
     static const QRegularExpression reserved(R"(^(CON|PRN|AUX|NUL|COM[0-9]|LPT[0-9])(?:\.|$))", QRegularExpression::CaseInsensitiveOption);
     const auto parts = path.split('/');
     if (path.size() > 240 || parts.size() < 2)
         return false;
-    const bool visual = isVisualPackPath(path);
-    if (!visual && parts.first() != "config" &&
-        (parts.first() != "mods" || parts.size() != 2 || !path.endsWith(".jar", Qt::CaseInsensitive)))
+    const bool config = parts.first() == "config";
+    const bool mod = parts.first() == "mods" && parts.size() == 2 && path.endsWith(".jar", Qt::CaseInsensitive);
+    if (!config && !mod && !isVisualPackPath(path))
         return false;
-    const auto& allowedSegment = visual ? visualSegmentPattern : segmentPattern;
+    const auto& allowedSegment = config ? segmentPattern : archiveSegmentPattern;
     for (const auto& part : parts) {
         if (!allowedSegment.match(part).hasMatch() || part.startsWith(' ') || part.endsWith(' ') || part.endsWith('.') ||
             reserved.match(part).hasMatch())
