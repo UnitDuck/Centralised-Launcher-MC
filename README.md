@@ -3,6 +3,7 @@ Launcher for Minecraft which ensures centralised control of mods, texturepacks, 
 
 # Installation links
 Windows x64 — https://github.com/UnitDuck/Centralised-Launcher-MC/actions/runs/48554480131/artifacts/16410868225
+
 MacOS for both Intel and Apple Silicon — https://github.com/UnitDuck/Centralised-Launcher-MC/actions/runs/48554480131/artifacts/16412617321
 
 
