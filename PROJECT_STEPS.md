@@ -64,7 +64,9 @@ These tasks can be handled by the development agent once the required machine, c
 
 - [ ] Verify a clean Windows build with the pinned vcpkg OpenSSL dependency. Local Windows tests used the installed OpenSSL library after the vcpkg download hit a certificate error.
 - [ ] Build the current launcher on macOS. Verify Keychain persistence and publisher key recovery in a macOS test environment. The universal macOS baseline build is complete.
-- [ ] Package the per-user Windows installer and macOS app. Verify clean install, upgrade, and uninstall alongside existing Minecraft and launcher installations. Check that fresh installs use the paths in the design and run without administrator privileges.
+- [x] Package the per-user ShanyraqMC Windows x64 installer. Verified the installer requests no elevation and the launcher opens from the ShanyraqMC Start menu shortcut.
+- [x] Package the per-user ShanyraqMC macOS installer and universal app. GitHub Actions verified the Intel and Apple silicon slices and produced both artifacts. [macOS packaging run](https://github.com/UnitDuck/Centralised-Launcher-MC/actions/runs/48255118058)
+- [ ] Verify clean install, upgrade, and uninstall on Windows and macOS alongside existing Minecraft and launcher installations. Check that fresh installs use the paths in the design and run without administrator privileges.
 - [x] Verify a live GitHub publish using the locally configured token. Verify an anonymous invite and install its files and inventory in isolated Windows test instances.
 - [ ] Rehearse live invite rotation and reconnect an existing player instance through the launcher UI.
 - [ ] Exercise a live update through **Play** and interrupt a test install to verify recovery in the launcher UI.
