@@ -6,5 +6,5 @@ Windows — https://github.com/UnitDuck/Centralised-Launcher-MC/actions/runs/485
 
 MacOS — https://github.com/UnitDuck/Centralised-Launcher-MC/actions/runs/48554480131/artifacts/16412617321
 
-
+# Based on
 Based on [PineconeMC 11.1.2](https://github.com/ElyPrismLauncher/Launcher/releases/tag/11.1.2). See the [upstream project](https://github.com/ElyPrismLauncher/Launcher) for build information.
